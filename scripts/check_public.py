@@ -4,7 +4,7 @@
 檢查四件事:
 
 1. 站內連結(href 與 src)都落在站台的子路徑底下,指向成品裡真的存在的檔案,而且不是空的。
-   子路徑從 hugo.toml 的 baseURL 取,例如 /BDGG_blog/。
+   子路徑從 hugo.toml 的 baseURL 取,例如 /BDGG_blog/;放在網域根時就是 /。
    寫成 href="/tags/" 的連結建置時不會報錯,放上子路徑才會壞,所以要在這裡擋。
    寫了主機的站內連結(例如 canonical)還要和 baseURL 同一種協定,不能是 http://。
    搜尋用的兩種網址也算站內連結:搜尋框交給腳本的索引檔位置(data-index),

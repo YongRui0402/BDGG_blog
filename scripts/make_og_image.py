@@ -65,7 +65,7 @@ def main():
     texts = [(config["title"], load_font(args.font, 128), FG, 345)]
     for i, line in enumerate(tagline_lines(config["params"]["tagline"])):
         texts.append((line, load_font(args.font, 44), MUTED, 406 + i * 62))
-    texts.append((base.netloc + base.path.rstrip("/"), load_font(args.font, 36), ACCENT, 560))
+    texts.append((base.netloc.encode().decode("idna") + base.path.rstrip("/"), load_font(args.font, 36), ACCENT, 560))
 
     image = Image.new("RGB", SIZE, BG)
     draw = ImageDraw.Draw(image)

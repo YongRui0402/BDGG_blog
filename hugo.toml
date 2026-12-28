@@ -1,4 +1,6 @@
-baseURL = "https://yongrui0402.github.io/BDGG_blog/"
+# 網域是 blog.羊.tw,這裡要寫 punycode。改網域要一起改 GitHub 的 Settings → Pages → Custom domain,
+# 並重畫分享圖:python3 scripts/make_og_image.py
+baseURL = "https://blog.xn--ht0a.tw/"
 title = "BDGG"
 locale = "zh-Hant-TW"
 defaultContentLanguage = "zh-tw"
@@ -57,8 +59,8 @@ enableRobotsTXT = true
 
 [markup]
   [markup.goldmark]
-    # 站台在子路徑底下,內文裡的站內連結與圖片要由 Hugo 解析成完整路徑:
-    # [字](/posts/某篇/) 與 [字](某篇.md) 都會變成 /BDGG_blog/posts/某篇/。
+    # 內文裡的站內連結與圖片由 Hugo 解析成完整路徑,站台搬到別的網域或子路徑時不必改文章:
+    # [字](/posts/某篇/) 與 [字](某篇.md) 都會變成 /posts/某篇/。
     # 預設(auto)只在多語系站台才解析,所以這裡寫 always。
     [markup.goldmark.renderHooks]
       [markup.goldmark.renderHooks.link]
@@ -74,7 +76,7 @@ enableRobotsTXT = true
     startLevel = 2
     endLevel = 3
 
-# 選單一律用 pageRef 指向頁面,不寫 url —— 站台在子路徑底下。
+# 選單一律用 pageRef 指向頁面,不寫 url,站台換位置時才不會壞。
 # 項目跟著功能進來:頁面存在了才掛上選單。
 # 名稱不寫,取自該頁的 title(分類是 content/<分類>/_index.md)。
 # 分區有四個:3D 列印、工具、文章、Skill。文章與作品都是 content/ 底下的檔案,Skill 的名單在 data/skills.toml。

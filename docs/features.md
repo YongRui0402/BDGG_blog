@@ -7,6 +7,10 @@
 
 ## 2026-12-28 改版
 
+**網域**:站台從 `yongrui0402.github.io/BDGG_blog/` 搬到 `https://blog.羊.tw/`(設定裡寫 punycode `blog.xn--ht0a.tw`),
+不再在子路徑底下;舊網址由 GitHub 轉過去。連結的寫法不變:仍然用 `.RelPermalink`、`relURL`,不自己組路徑。
+DNS 在 Cloudflare,CNAME 指到 GitHub Pages;`羊.tw` 會 301 到這裡。
+
 定位改成個人綜合站,下面 2026-10-05 的紀錄裡和這幾點不同的地方,以這一段為準:
 
 - 六個分區換成四個:`prints`、`tools`、`posts`、`skills`。文章只放 `posts`,主題用標籤分;另外三個放作品。

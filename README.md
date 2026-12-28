@@ -4,9 +4,9 @@ BDGG 的個人網站:3D 列印、自己寫的工具、給 AI agent 用的 skill,
 用 [Hugo](https://gohugo.io/) 產生,由 GitHub Actions 建置、GitHub Pages 託管。
 原稿、版型、建置設定都在這個 repo 裡,沒有放在別處的部分。
 
-- 站台:<https://yongrui0402.github.io/BDGG_blog/>
-- RSS:<https://yongrui0402.github.io/BDGG_blog/index.xml>
-- 作者:BDGG(筆名)。介紹與聯絡方式在[關於頁](https://yongrui0402.github.io/BDGG_blog/about/)
+- 站台:<https://blog.羊.tw/>
+- RSS:<https://blog.羊.tw/index.xml>
+- 作者:BDGG(筆名)。介紹與聯絡方式在[關於頁](https://blog.羊.tw/about/)
 
 ## 這個站有什麼
 
@@ -15,7 +15,7 @@ BDGG 的個人網站:3D 列印、自己寫的工具、給 AI agent 用的 skill,
   深淺色跟著系統設定,手機上(360px 寬)不會橫向捲動。
 - **作品**:3D 列印、工具各一個分區,一件作品一個目錄;Skill 的名單在一個檔案裡。
 - **找文章**:標籤、列出全部文章的「文章」頁、
-  [站內搜尋](https://yongrui0402.github.io/BDGG_blog/search/)(中英文都可以;走錯網址時 404 頁也能搜)。
+  [站內搜尋](https://blog.羊.tw/search/)(中英文都可以;走錯網址時 404 頁也能搜)。
 - **被找到與被訂閱**:全文 RSS、sitemap、貼到社群時的標題、摘要與圖。
 - **自製版型**,沒有外部佈景主題。瀏覽器端只有四支小腳本(複製程式碼、搜尋、相簿、鍵帽),沒有前端套件,也沒有建置用的 Node 相依。
 
@@ -50,7 +50,7 @@ git commit -m "post: 文章標題"
 git push
 ```
 
-push 之後通常半分鐘左右,文章會出現在 `https://yongrui0402.github.io/BDGG_blog/posts/my-post/`,中間沒有其他步驟。
+push 之後通常半分鐘左右,文章會出現在 `https://blog.羊.tw/posts/my-post/`,中間沒有其他步驟。
 
 幾件要知道的事:
 
@@ -60,7 +60,7 @@ push 之後通常半分鐘左右,文章會出現在 `https://yongrui0402.github.
 - **首頁的自我介紹**是 `content/_index.md`,標語是 `hugo.toml` 的 `tagline`。
 - **分區的介紹**(選填)寫在 `content/<分區>/_index.md` 的內文,會顯示在該分區頁的標題底下。
 - **標籤**寫在 front matter 的 `tags`,中文、英文都可以:`tags: [Claude Code, 踩坑]`。每個標籤有自己的頁面,
-  全部的標籤在 <https://yongrui0402.github.io/BDGG_blog/tags/>。畫面上顯示的就是你寫的樣子(大小寫不會被改)。
+  全部的標籤在 <https://blog.羊.tw/tags/>。畫面上顯示的就是你寫的樣子(大小寫不會被改)。
   **同一個標籤每一篇要寫得一樣**:`MCP` 與 `mcp`、`GitHub Pages` 與 `github-pages` 會被當成同一個標籤,
   兩種寫法並存時 `make check` 會失敗,並指出是哪兩篇。
 - **網址**是 `/<分區>/<slug>/`。`slug` 預設等於檔名,用英文小寫與連字號;發布之後不要再改。
@@ -132,7 +132,7 @@ Skill 的名單在 [`data/skills.toml`](data/skills.toml)。**只能列公開的
 3. `hugo --gc --minify --panicOnWarning`:警告一律當成失敗,包含找不到版型與已棄用的寫法
 4. 先測檢查器自己:57 個測試,拿假成品確認每一種要擋的情況真的會擋、不該擋的不會誤擋
 5. 檢查成品:
-   - 每個站內連結、圖片、樣式、腳本都在 `/BDGG_blog/` 底下,而且指向存在的檔案
+   - 每個站內連結、圖片、樣式、腳本都在 `baseURL` 底下,而且指向存在的檔案
    - 沒有草稿(頁面上與搜尋索引裡都不能有)
    - 給站外讀的網址(canonical、社群分享的 meta、RSS、sitemap、`robots.txt`)都是完整的 https 網址,而且指向存在的檔案
    - 每一頁的 canonical 是它自己的位置
@@ -153,7 +153,7 @@ Skill 的名單在 [`data/skills.toml`](data/skills.toml)。**只能列公開的
 - [`docs/features.md`](docs/features.md) —— 一項一項怎麼做:每項功能的規格,以及過程中定下、之後要沿用的做法
 - [`docs/skill-notes.md`](docs/skill-notes.md) —— 三支 skill 的試用心得:哪裡有幫助、哪裡卡住或多餘
 
-要改版型或加功能,先讀 `docs/features.md` 的「已定下的做法」—— 站台在子路徑底下,連結的寫法有固定的規則。
+要改版型或加功能,先讀 `docs/features.md` 的「已定下的做法」—— 連結的寫法有固定的規則,站台換位置時才不會壞。
 
 ## 授權
 
