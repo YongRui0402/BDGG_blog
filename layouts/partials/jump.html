@@ -1,0 +1,6 @@
+{{- /* 作品超過三件時,分區頁最上面的跳轉列。三件以內捲一下就看得到,不顯示。 */ -}}
+{{- if gt (len .) 3 }}
+<nav class="jump" aria-label="作品">
+  {{- range . }}<a href="#{{ .File.ContentBaseName }}">{{ .Title }}</a>{{ end }}
+</nav>
+{{- end }}

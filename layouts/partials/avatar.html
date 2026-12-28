@@ -1,0 +1,4 @@
+{{- /* 作者頭像，和 GitHub 上的同一張。圖存在 assets/avatar.jpg，GitHub 換了頭像就跑 make avatar。
+       旁邊一定有名字，所以 alt 留空。用法：{{ partial "avatar.html" . }} */ -}}
+{{- $a := (resources.Get "avatar.jpg").Fill "240x240 webp q85 Center" -}}
+<img class="avatar" src="{{ $a.RelPermalink }}" width="240" height="240" alt="">

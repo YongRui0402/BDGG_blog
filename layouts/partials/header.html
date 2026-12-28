@@ -1,8 +1,7 @@
 <header class="site-head">
-  <div class="wrap head-inner">
+  <div class="wrap wide head-inner">
     <a class="brand" href="{{ site.Home.RelPermalink }}">
       <span class="brand-name">{{ site.Title }}</span>
-      <span class="brand-sub">{{ site.Params.tagline }}</span>
     </a>
     {{- /* 還沒有文章的分類不掛上來，見 partials/menu.html */}}
     {{- with partial "menu.html" . }}

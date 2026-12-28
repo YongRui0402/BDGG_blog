@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- /* Skill 頁。文字與名單都在 data/skills.toml,這裡只有版面。 */}}
+{{- $d := hugo.Data.skills }}
+<header class="keys-head">
+  <div class="inner">
+    <h1>{{ $d.flow.title }}</h1>
+    <p>{{ $d.flow.desc }}</p>
+    <div class="keys">
+      {{- range $i, $s := $d.flow.skills }}
+      <button type="button" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"><small>{{ add $i 1 }}</small>{{ .name }}</button>
+      {{- end }}
+    </div>
+    {{- /* 說明全部寫在頁面上,腳本只切換顯示哪一條;瀏覽器關掉腳本時全部列出來 */}}
+    <ol class="say" aria-live="polite">
+      {{- range $i, $s := $d.flow.skills }}
+      <li{{ if eq $i 0 }} class="on"{{ end }}><p>{{ .desc }}</p><a href="{{ $d.base }}{{ .name }}">看 {{ .name }}</a></li>
+      {{- end }}
+    </ol>
+  </div>
+</header>
+<section class="inner sk">
+  <h2>用 Skill 做 Skill</h2>
+  <p class="muted">要新增或修改一支 Skill，從第一格進來，後面的由它轉交。</p>
+  <ol class="steps">
+    {{- range $d.make }}
+    <li><small>{{ .step }}</small><h3>{{ .name }}</h3><p>{{ .desc }}</p>
+      <div>{{ range .skills }}<a href="{{ $d.base }}{{ . }}">{{ . }}</a>{{ end }}</div></li>
+    {{- end }}
+  </ol>
+</section>
+<section class="inner sk">
+  <h2>單獨就能用</h2>
+  <ul class="solo">
+    {{- range $d.solo }}
+    <li><a href="{{ $d.base }}{{ .name }}"><b>{{ .name }}</b><span>{{ .desc }}</span></a></li>
+    {{- end }}
+  </ul>
+  <div class="take">
+    <div><h2>拿去用</h2><p>把需要的那一支複製到你的專案。</p></div>
+    {{ partial "command.html" $d.install }}
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}{{ partial "script.html" "js/copy-code.js" }}{{ partial "script.html" "js/keys.js" }}{{ end }}

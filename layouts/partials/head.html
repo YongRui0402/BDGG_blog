@@ -8,12 +8,12 @@
   {{- /* 標籤頁的標題和頁面上的 h1 一樣帶 #，搜尋結果裡才看得出「mod」是一個標籤 */}}
   {{- if eq .Kind "term" }}{{ $pageTitle = printf "#%s" .Title }}{{ end }}
 
-  {{- /* 分類頁與標籤頁超過一頁時，第 2 頁以後有自己的網址，但 .Permalink 永遠是第 1 頁的。
+  {{- /* 「文章」頁與標籤頁超過一頁時，第 2 頁以後有自己的網址，但 .Permalink 永遠是第 1 頁的。
          不換掉的話，第 2 頁的 canonical 會說「我是第 1 頁的複本」。
          .Paginator 只能在會分頁的頁面種類上取，在別種頁面上取會讓建置失敗。
          標籤總覽（taxonomy）不分頁，不要加進來。 */}}
   {{- $url := .Permalink }}
-  {{- if in (slice "section" "term") .Kind }}
+  {{- if or (eq .Kind "term") (and (eq .Kind "section") (eq .Section "posts")) }}
   {{- with .Paginator }}
   {{- if gt .PageNumber 1 }}
   {{- $url = .URL | absURL }}
@@ -39,14 +39,19 @@
   <link rel="canonical" href="{{ $url }}">
 
   {{- /* 社群分享的預覽。網址與圖都必須是完整網址，各家平台不吃相對路徑。
-         圖固定用預設那一張；標題不加站名，站名另外放在 og:site_name。 */}}
+         文章用自己的封面，其他頁用預設那一張；標題不加站名，站名另外放在 og:site_name。 */}}
   <meta property="og:type" content="{{ cond $isPost `article` `website` }}">
   <meta property="og:title" content="{{ cond .IsHome site.Title $pageTitle }}">
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ $url }}">
   <meta property="og:site_name" content="{{ site.Title }}">
+  {{- if $isPost }}
+  <meta property="og:image" content="{{ ((partial "cover.html" .).Fill "1200x630 jpg q85 Center").Permalink }}">
+  <meta property="og:image:alt" content="{{ .Title }}">
+  {{- else }}
   <meta property="og:image" content="{{ "og-default.png" | absURL }}">
   <meta property="og:image:alt" content="{{ site.Title }}：{{ site.Params.tagline }}">
+  {{- end }}
   <meta name="twitter:card" content="summary_large_image">
   {{- if $isPost }}
   <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">

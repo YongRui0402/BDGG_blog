@@ -20,10 +20,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 SIZE = (1200, 630)
 # 顏色取自 assets/css/main.css 的深色模式
-BG = (23, 23, 26)
-FG = (228, 226, 222)
-MUTED = (151, 146, 139)
-ACCENT = (224, 151, 94)
+BG = (19, 24, 22)
+FG = (224, 230, 227)
+MUTED = (147, 161, 155)
+ACCENT = (108, 199, 166)
 BAR_WIDTH = 15
 LEFT = 97
 MAX_TEXT_WIDTH = SIZE[0] - LEFT * 2

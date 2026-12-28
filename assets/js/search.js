@@ -244,7 +244,7 @@
     history.replaceState(null, '', parts.length ? '?' + parts.join('&') : location.pathname);
   }
 
-  /* 404 頁：把壞掉的網址最後一段當成關鍵字，例如 /notes/git-rebse/ → 「git rebse」。
+  /* 404 頁：把壞掉的網址最後一段當成關鍵字，例如 /posts/git-rebse/ → 「git rebse」。
    * 讀者常常是連結打錯或記錯網址，手上有的資訊就是那一段。 */
   function guessFromURL() {
     var seg = location.pathname.replace(/\/+$/, '').split('/').pop();
@@ -276,7 +276,7 @@
     });
   });
 
-  // 支援 ?q=xxx&s=pitfalls,notes。網址上有 q 就以它為準（讀者改過關鍵字再重新整理），
+  // 支援 ?q=xxx&s=posts。網址上有 q 就以它為準（讀者改過關鍵字再重新整理），
   // 沒有的話 404 頁才從網址猜一個。
   var params = new URLSearchParams(location.search);
   var initialQ = params.get('q');

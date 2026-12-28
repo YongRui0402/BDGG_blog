@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- /* 3D 列印:每件作品是 content/prints/<名稱>/index.md,照片放同一個目錄。
+       順序是 Hugo 的預設:有 weight 的先,其餘新的在前。沒寫的欄位就不輸出。 */}}
+<header class="list-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+</header>
+{{ partial "jump.html" .RegularPages }}
+{{- range .RegularPages }}
+{{- $photos := partial "photos.html" . }}
+<article class="work" id="{{ .File.ContentBaseName }}">
+  <div class="work-cols{{ if not $photos }} no-photo{{ end }}">
+    {{- with $photos }}
+    <div class="gallery">
+      {{- $one := index . 0 }}{{ $l := $one.img.Fit "1400x1400 webp q82" }}
+      <figure><img src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $one.alt }}" loading="lazy"></figure>
+      {{- if gt (len .) 1 }}
+      {{- /* 縮圖是連到大圖的連結,沒有腳本也能看;有腳本時改成在原地換圖 */}}
+      <ul>
+        {{- range $i, $p := . }}
+        {{- $l := .img.Fit "1400x1400 webp q82" }}{{ $s := .img.Fill "240x180 webp q78 Center" }}
+        <li><a href="{{ $l.RelPermalink }}"{{ if eq $i 0 }} aria-current="true"{{ end }}><img src="{{ $s.RelPermalink }}" width="240" height="180" alt="{{ .alt }}" loading="lazy"></a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- end }}
+    <div class="work-info">
+      <h2>{{ .Title }}{{ if .Draft }} <strong class="draft-tag">草稿</strong>{{ end }}</h2>
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      {{- if or .Params.specs .Params.parts }}
+      {{- $page := . }}
+      <dl class="specs">
+        {{- range .Params.specs }}
+        {{- $kv := split (string .) "：" }}
+        {{- if lt (len $kv) 2 }}{{ errorf "%s：specs 要寫成「名稱：值」，冒號用全形（讀到的是 %v）" $page.File.Path . }}{{ end }}
+        <div><dt>{{ index $kv 0 }}</dt><dd>{{ delimit (after 1 $kv) "：" }}</dd></div>
+        {{- end }}
+        {{- with .Params.parts }}<div><dt>零件</dt><dd>{{ len . }} 個</dd></div>{{ end }}
+      </dl>
+      {{- end }}
+      <p class="btns">
+        {{- with .Params.download }}<a class="btn" href="{{ . }}">下載列印</a>{{ end }}
+        {{- with .Params.repo }}<a class="btn alt" href="{{ . }}">原始碼</a>{{ end }}
+      </p>
+    </div>
+  </div>
+  {{- if .Params.parts }}{{ partial "mat.html" . }}{{ end }}
+  {{- with .Content }}<div class="content">{{ . }}</div>{{ end }}
+</article>
+{{- end }}
+{{ end }}
+{{ define "scripts" }}{{ partial "script.html" "js/gallery.js" }}{{ end }}

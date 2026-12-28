@@ -57,6 +57,18 @@ class CheckPublicTest(unittest.TestCase):
         self.write("about/index.html", '<a href="https://example.github.io/tags/">x</a>')
         self.assert_blocked("之外")
 
+    def test_absolute_link_to_listed_sibling_site_passes(self):
+        self.write("about/index.html", '<a href="https://example.github.io/metro-stamp/">x</a>')
+        self.assertEqual(self.problems(), [])
+
+    def test_sibling_site_without_host_is_blocked(self):
+        self.write("about/index.html", '<a href="/metro-stamp/">x</a>')
+        self.assert_blocked("之外")
+
+    def test_sibling_site_over_http_is_blocked(self):
+        self.write("about/index.html", '<a href="http://example.github.io/metro-stamp/">x</a>')
+        self.assert_blocked("http://")
+
     def test_relative_link_climbing_out_of_subpath_is_blocked(self):
         self.write("about/index.html", '<a href="../../tags/">x</a>')
         self.assert_blocked("之外")

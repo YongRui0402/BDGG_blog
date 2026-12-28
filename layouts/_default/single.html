@@ -4,24 +4,34 @@
 {{- $updated := gt (.Lastmod.Sub .Date).Hours 24.0 }}
 <article class="post">
   <header class="post-head">
-    {{- with partial "sect-name.html" . }}
-    <a class="sect" href="{{ (site.GetPage (printf "/%s" $.Section)).RelPermalink }}">{{ partial "sect-icon.html" $.Section }}{{ . }}</a>
-    {{- end }}
-
     <h1>{{ .Title }}</h1>
+    {{- if and .Section .Description }}
+    <p class="subtitle">{{ .Description }}</p>
+    {{- end }}
 
     {{- /* 草稿只會出現在 make preview；成品檢查靠 draft-tag 這個 class 擋草稿 */}}
     {{- if or .Section .Draft }}
-    <p class="meta">
+    <div class="byline">
       {{- if .Section }}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      {{- if $updated }}
-      · 更新於 {{ .Lastmod.Format "2006-01-02" }}
-      {{- end }}
-      · {{ .ReadingTime }} 分鐘
-      {{- end }}
-      {{- if .Draft }}{{ if .Section }} · {{ end }}<strong class="draft-tag">草稿</strong>{{ end }}
-    </p>
+      {{ partial "avatar.html" . }}
+      <div>
+        {{- with site.GetPage "/about" }}
+        <a class="byline-name" href="{{ .RelPermalink }}">{{ site.Params.author }}</a>
+        {{- end }}
+        <p class="meta">
+          {{ .ReadingTime }} 分鐘 ·
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{- if $updated }} · 更新於 {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+          {{- if .Draft }} · <strong class="draft-tag">草稿</strong>{{ end }}
+        </p>
+      </div>
+      {{- else }}<strong class="draft-tag">草稿</strong>{{ end }}
+    </div>
+    {{- end }}
+
+    {{- if .Section }}
+    {{- $cover := (partial "cover.html" .).Fill "1600x900 webp q84 Center" }}
+    <img class="cover" src="{{ $cover.RelPermalink }}" width="1600" height="900" alt="">
     {{- end }}
 
     {{- /* 技術文章最怕讀者不知道內容已經過期。超過設定月數就自動掛提示，
@@ -51,10 +61,11 @@
 
   {{- /* 內文沒有 h2、h3 時不輸出，免得留一個空的框 */}}
   {{- if and .Params.toc .Fragments.Headings }}
-  <nav class="toc" aria-label="目錄">
-    <p class="toc-t">目錄</p>
+  {{- /* 預設收合，讀者一進來先看到內文 */}}
+  <details class="toc">
+    <summary>目錄</summary>
     {{ .TableOfContents }}
-  </nav>
+  </details>
   {{- end }}
 
   <div class="content">

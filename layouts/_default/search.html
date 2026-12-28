@@ -7,7 +7,9 @@
 
 {{- /* 分類快選：點一下只看那個分類，可以複選。清單跟著選單走，還沒有文章的分類不出現。
        search.js 也從這裡複製分類的圖示，不另外抄一份 SVG。 */}}
-{{- with partial "sections.html" . }}
+{{- $sects := partial "sections.html" . }}
+{{- if gt (len $sects) 1 }}
+{{- with $sects }}
 <div class="chips" id="sect-chips" role="group" aria-label="依分類篩選">
   {{- range . }}
   <button class="chip" type="button" data-sect="{{ .Section }}"
@@ -17,6 +19,7 @@
   </button>
   {{- end }}
 </div>
+{{- end }}
 {{- end }}
 
 {{- with site.GetPage "/tags" }}
@@ -30,7 +33,7 @@
 
 <noscript>
   <p class="muted">搜尋需要 JavaScript。
-    {{- with site.GetPage "/latest" }}全部的文章列在<a href="{{ .RelPermalink }}">{{ .Title }}</a>。{{ end }}</p>
+    {{- with site.GetPage "/posts" }}全部的文章列在<a href="{{ .RelPermalink }}">{{ .Title }}</a>。{{ end }}</p>
 </noscript>
 {{ end }}
 

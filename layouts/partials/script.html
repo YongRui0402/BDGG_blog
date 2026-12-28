@@ -1,0 +1,3 @@
+{{- /* 載入 assets/ 底下的一支腳本。用法:{{ partial "script.html" "js/gallery.js" }} */ -}}
+{{- $js := resources.Get . | minify | fingerprint -}}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

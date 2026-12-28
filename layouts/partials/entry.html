@@ -1,24 +1,22 @@
-{{- /* 列表中的一篇文章。首頁、分類頁、最新頁共用這一份 ——
-       抄成兩份的話，改版型時一定只會改到其中一邊。
-
-       data-date / data-title 是給排序按鈕用的（assets/js/sort.js）。
-       data-date 是秒數而不是日期：同一天發的兩篇，只比日期分不出先後。
+{{- /* 文章列表中的一篇：標題、說明、日期在左，封面在右。
+       搜尋結果由 assets/js/search.js 產生，用同一組 class，改這裡時兩邊要一起看。
        標籤放在 <a> 外面：巢狀的 <a> 是不合法的 HTML，瀏覽器會把它拆掉。 */ -}}
-<li class="entry-item" data-date="{{ .Date.Unix }}" data-title="{{ .Title }}">
+<li>
   <a class="entry" href="{{ .RelPermalink }}">
     <span class="entry-body">
-      <span class="entry-meta">
-        {{- partial "sect-icon.html" .Section }}
-        <span class="entry-sect">{{ partial "sect-name.html" . }}</span>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        {{- if .Draft }} <em class="draft-tag">草稿</em>{{ end }}
-      </span>
       <span class="entry-title">{{ .Title }}</span>
       {{- /* 說明文字和 <meta name="description">、RSS 是同一個來源，這裡只是截得更短 */}}
       {{- $desc := partial "description.html" . }}
       {{- if gt (strings.RuneCount $desc) 90 }}{{ $desc = printf "%s…" (substr $desc 0 89) }}{{ end }}
       <span class="entry-desc">{{ $desc }}</span>
+      <span class="entry-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span>· {{ .ReadingTime }} 分鐘</span>
+        {{- if .Draft }} <em class="draft-tag">草稿</em>{{ end }}
+      </span>
     </span>
+    {{- $cover := (partial "cover.html" .).Fill "480x270 webp q82 Center" }}
+    <img class="entry-cover" src="{{ $cover.RelPermalink }}" width="480" height="270" alt="" loading="lazy">
   </a>
   {{- /* 連結的寫法和文章頁相同，理由見 single.html */}}
   {{- with .GetTerms "tags" }}

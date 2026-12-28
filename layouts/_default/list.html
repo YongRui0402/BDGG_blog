@@ -1,30 +1,49 @@
 {{ define "main" }}
-{{- /* 這一份同時是分類頁與單一標籤的頁面（/tags/<標籤>/）。標籤頁的標題帶 #，
-       底下多一行篇數與回標籤總覽的連結。 */}}
+{{- /* 「文章」分區與單一標籤的頁面（/tags/<標籤>/）：左邊一條列表，右邊自我介紹。
+       上方的切換列是連結，每個標籤本來就有自己的頁面，不需要腳本。 */}}
 {{- $isTerm := eq .Kind "term" }}
-<header class="list-head">
-  <h1>{{ partial "sect-icon.html" .Section }}{{ if $isTerm }}#{{ end }}{{ .Title }}</h1>
-  {{- with .Content }}<div class="content intro">{{ . }}</div>{{ end }}
-  {{- if $isTerm }}
-  <p class="muted">{{ len .Pages }} 篇 · <a href="{{ .Parent.RelPermalink }}">全部標籤</a></p>
-  {{- end }}
-</header>
+{{- $here := .RelPermalink }}
+<div class="feed-cols">
+  <div class="feed">
+    <header>
+      <h1>{{ if $isTerm }}#{{ end }}{{ .Title }}</h1>
+      {{- with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+    </header>
 
-{{- $pages := .Paginator.Pages }}
-{{- if $pages }}
-{{ partial "sort-bar.html" . }}
-<ul class="entries">
-  {{- range $pages }}{{ partial "entry.html" . }}{{ end }}
-</ul>
-{{ partial "paginator.html" . }}
-{{- else }}
-{{- /* 空的分類不掛選單，但頁面仍然在（有人可能留著網址）。給一條出路，不要只有一句話 */}}
-<p class="muted">這個分類還沒有文章。</p>
-<p><a href="{{ site.Home.RelPermalink }}">回首頁看最新的文章</a></p>
-{{- end }}
-{{ end }}
+    {{- /* 用得最多的 6 個標籤；正在看的那一個不在裡面時補在最後 */}}
+    <nav class="tabs" aria-label="依標籤看文章">
+      {{- with site.GetPage "/posts" }}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $here }} aria-current="page"{{ end }}>全部</a>
+      {{- end }}
+      {{- $shown := false }}
+      {{- range first 6 site.Taxonomies.tags.ByCount }}
+      {{- $on := eq .Page.RelPermalink $here }}{{ if $on }}{{ $shown = true }}{{ end }}
+      <a href="{{ .Page.RelPermalink }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+      {{- end }}
+      {{- if and $isTerm (not $shown) }}
+      <a href="{{ $here }}" aria-current="page">{{ .Title }}</a>
+      {{- end }}
+      {{- with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">全部標籤</a>{{ end }}
+    </nav>
 
-{{ define "scripts" }}
-{{- $js := resources.Get "js/sort.js" | minify | fingerprint }}
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- $pages := .Paginator.Pages }}
+    {{- if $pages }}
+    <ul class="entries">
+      {{- range $pages }}{{ partial "entry.html" . }}{{ end }}
+    </ul>
+    {{ partial "paginator.html" . }}
+    {{- else }}
+    <p class="muted">還沒有文章。<a href="{{ site.Home.RelPermalink }}">回首頁</a></p>
+    {{- end }}
+  </div>
+
+  <aside class="side" aria-label="關於作者">
+    <div>
+      {{ partial "avatar.html" . }}
+      <p class="side-name">{{ site.Params.author }}</p>
+      <p class="muted">{{ site.Params.tagline }}</p>
+      {{- with site.GetPage "/about" }}<p><a href="{{ .RelPermalink }}">關於我</a></p>{{ end }}
+    </div>
+  </aside>
+</div>
 {{ end }}

@@ -44,6 +44,9 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 DRAFT_CLASS = "draft-tag"
+# 和這個站同一個網域、但屬於別的專案的站。只有寫完整 https 網址連過去才放行;
+# 一律逐一列出,不能放寬成「子路徑之外都算站外」—— 那會放過漏寫子路徑的壞連結。
+OTHER_SITES = ("/metro-stamp/",)
 # 值是站內網址的屬性。data-index 是搜尋框交給腳本的索引檔位置(layouts/partials/search-form.html)
 URL_ATTRS = {"href", "src", "data-index"}
 # 搜尋索引:首頁的 JSON 輸出(layouts/index.json)
@@ -140,6 +143,8 @@ def check_links(public, html_file, urls, base, base_path):
                 )
                 continue
             path = parts.path or "/"
+            if parts.scheme and path.startswith(OTHER_SITES):
+                continue  # 同網域的別的專案
         else:
             path = urlsplit(urljoin(page_path, url)).path
 

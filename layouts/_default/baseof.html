@@ -4,7 +4,11 @@
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
   {{ partial "header.html" . }}
-  <main id="main" class="wrap">
+  {{- /* 內文與單頁用窄欄好讀；首頁、作品分區、文章列表用寬欄 */}}
+  {{- /* 工具與 Skill 頁有滿版的色塊，寬度由裡面的 .inner 管 */}}
+  {{- $full := and .IsSection (in (slice "tools" "skills") .Section) }}
+  {{- $wide := or .IsHome .IsSection (eq .Kind "term") (eq .Layout "about") }}
+  <main id="main" class="wrap{{ if $full }} full{{ else if $wide }} wide{{ end }}">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}

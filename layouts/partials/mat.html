@@ -1,0 +1,48 @@
+{{- /* 切割墊:每個零件從上往下看的外框,照實際比例畫。單位就是 mm(viewBox 一格 = 1 mm)。
+       零件太多一排放不下就換行;長的那一邊一律橫放。用法:{{ partial "mat.html" . }} */ -}}
+{{- $page := . -}}
+{{- $gap := 14.0 -}}{{- $max := 530.0 -}}{{- $label := 22.0 -}}
+{{- $rows := slice -}}{{- $row := slice -}}{{- $x := $gap -}}{{- $h := 0.0 -}}{{- $w := 250.0 -}}
+{{- range .Params.parts -}}
+  {{- if or (not .name) (ne (len (default slice .size)) 3) }}{{ errorf "%s：parts 每一項都要有 name 與 size: [長, 寬, 高]" $page.File.Path }}{{ end -}}
+  {{- $a := float (index .size 0) }}{{ $b := float (index .size 1) }}{{ $c := float (index .size 2) -}}
+  {{- $pw := math.Max $a $b }}{{ $ph := math.Min $a $b -}}
+  {{- /* 小零件的欄寬至少要放得下底下那行尺寸 */ -}}
+  {{- $col := math.Max $pw 62.0 -}}
+  {{- if and $row (gt (add $x $col $gap) $max) -}}
+    {{- $rows = $rows | append (dict "parts" $row "h" $h "w" $x) -}}
+    {{- $row = slice }}{{ $x = $gap }}{{ $h = 0.0 -}}
+  {{- end -}}
+  {{- $row = $row | append (dict "name" .name "x" (add $x (div (sub $col $pw) 2.0)) "w" $pw "h" $ph "size" (printf "%.1f × %.1f × %.1f" $a $b $c)) -}}
+  {{- $x = add $x $col $gap -}}
+  {{- $h = math.Max $h $ph -}}
+  {{- $w = math.Max $w $x -}}
+{{- end -}}
+{{- $rows = $rows | append (dict "parts" $row "h" $h "w" $x) -}}
+{{- $total := 0.0 }}{{ range $rows }}{{ $total = add $total .h $label $gap }}{{ end -}}
+{{- $id := .File.ContentBaseName -}}
+<div class="mat">
+  <svg viewBox="0 0 {{ printf "%.1f" $w }} {{ printf "%.1f" $total }}" role="img" aria-label="{{ .Title }}的零件外框，照實際比例">
+    <defs>
+      <pattern id="s-{{ $id }}" width="10" height="10" patternUnits="userSpaceOnUse"><path class="g1" d="M10 0H0V10"/></pattern>
+      <pattern id="l-{{ $id }}" width="50" height="50" patternUnits="userSpaceOnUse"><path class="g5" d="M50 0H0V50"/></pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#s-{{ $id }})"/><rect width="100%" height="100%" fill="url(#l-{{ $id }})"/>
+    {{- $y := $gap }}
+    {{- range $rows }}
+    {{- $r := . }}{{ $dx := div (sub $w .w) 2.0 }}
+    {{- range .parts }}
+    {{- $cx := add $dx .x (div .w 2.0) }}
+    <rect class="part" x="{{ printf "%.1f" (add $dx .x) }}" y="{{ printf "%.1f" (sub (add $y $r.h) .h) }}" width="{{ printf "%.1f" .w }}" height="{{ printf "%.1f" .h }}" rx="3"/>
+    {{- /* 零件太矮,名稱放不進去時,和尺寸寫在同一行 */}}
+    {{- $in := and (ge .h 12.0) (ge .w (mul 8.0 (strings.RuneCount .name))) }}
+    {{- if $in }}
+    <text class="pn" x="{{ printf "%.1f" $cx }}" y="{{ printf "%.1f" (add (sub (add $y $r.h) (div .h 2.0)) 2.6) }}">{{ .name }}</text>
+    {{- end }}
+    <text class="ps" x="{{ printf "%.1f" $cx }}" y="{{ printf "%.1f" (add $y $r.h 10.0) }}">{{ if not $in }}{{ .name }} {{ end }}{{ .size }}</text>
+    {{- end }}
+    {{- $y = add $y .h $label $gap }}
+    {{- end }}
+  </svg>
+  <p>零件從上往下看的外框，照實際比例。一小格 10 mm，標的是長 × 寬 × 高</p>
+</div>

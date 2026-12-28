@@ -1,42 +1,41 @@
 {{ define "main" }}
-<section class="hero">
-  <h1>{{ site.Title }}</h1>
-  <p>{{ site.Params.tagline }}</p>
-</section>
-
-{{- with .Content }}
-<div class="content">
-  {{ . }}
-</div>
+{{- /* 首頁是六欄的拼貼，自動挑內容：
+         標語＋最新一篇 → 3D 列印前 2 個 → 有圖的工具前 2 個＋第 2 篇 → 沒圖的工具前 2 個 → Skill 4 格＋第 3 篇
+       作品新的在前；想固定放首頁的，在它的 front matter 寫 weight: 1。 */}}
+{{- $prints := (site.GetPage "/prints").RegularPages }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- $name := dict }}
+{{- range site.Sections }}{{ $name = merge $name (dict .Section .Title) }}{{ end }}
+{{- $pics := slice }}{{ $texts := slice }}
+{{- range (site.GetPage "/tools").RegularPages }}
+{{- if .Resources.ByType "image" }}{{ $pics = $pics | append . }}{{ else }}{{ $texts = $texts | append . }}{{ end }}
 {{- end }}
-
-{{- /* 最新的 10 篇，六個分類都算；content/ 根目錄的單頁（最新、關於）不算。
-       和 RSS 收的是同一批文章。全部的文章在「最新」頁。 */}}
-{{- $posts := (where site.RegularPages "Section" "ne" "").ByDate.Reverse }}
-{{- if $posts }}
-<section class="recent">
-  <h2>最新</h2>
-  <ul class="entries">
-    {{- range first 10 $posts }}{{ partial "entry.html" . }}{{ end }}
-  </ul>
-</section>
-{{- else }}
-<p class="muted">還沒有文章。</p>
-{{- end }}
-
-{{- /* 分類的卡片跟著選單走：順序相同，還沒有文章的分類同樣不出現 */}}
-{{- with partial "sections.html" . }}
-<section class="sections">
-  <h2>分類</h2>
-  <div class="cards">
-    {{- range . }}
-    <a class="card" href="{{ .RelPermalink }}">
-      <strong>{{ partial "sect-icon.html" .Section }}{{ .Title }}</strong>
-      <span class="muted">{{ len .RegularPages }} 篇</span>
-      {{- with .Params.blurb }}<span class="card-blurb">{{ . }}</span>{{ end }}
-    </a>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
+<ul class="grid">
+  <li class="tile hero span-2">
+    {{- /* 標語在逗號後面斷行：每一段放不下時整段換行，不從詞中間斷 */}}
+    <h1>{{ range split (replace site.Params.tagline "，" "，|") "|" }}<span>{{ . }}</span>{{ end }}</h1>
+    {{ .Content }}
+  </li>
+  {{- range first 1 $posts }}{{ partial "post-tile.html" (dict "page" . "span" 4 "big" true) }}{{ end }}
+  {{- range first 2 $prints }}{{ partial "work-tile.html" (dict "page" . "span" 3) }}{{ end }}
+  {{- range first 2 $pics }}{{ partial "work-tile.html" (dict "page" . "span" 2) }}{{ end }}
+  {{- range first 1 (after 1 $posts) }}{{ partial "post-tile.html" (dict "page" . "span" 2) }}{{ end }}
+  {{- range first 2 $texts }}{{ partial "work-tile.html" (dict "page" . "span" 3) }}{{ end }}
+  <li class="tile t-skills span-4">
+    <div class="tile-body">
+      <p class="tile-kind">{{ $name.skills }}</p>
+      <ul class="tile-list">
+        {{- with hugo.Data.skills }}
+        {{- $base := .base }}
+        {{- /* 整條流程、做 Skill 的入口，再加兩支單獨就能用的 */}}
+        <li><h3><a href="{{ (site.GetPage "/skills").RelPermalink }}">{{ .flow.title }}</a></h3><p>{{ len .flow.skills }} 支 Skill 接力，前一支的產出就是下一支的輸入。</p></li>
+        {{- range (first 1 .make) | append (first 2 .solo) }}
+        <li><h3><a href="{{ $base }}{{ .name }}">{{ .name }}</a></h3><p>{{ .desc }}</p></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </div>
+  </li>
+  {{- range first 1 (after 2 $posts) }}{{ partial "post-tile.html" (dict "page" . "span" 2) }}{{ end }}
+</ul>
 {{ end }}

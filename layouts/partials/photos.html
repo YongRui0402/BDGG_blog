@@ -1,0 +1,11 @@
+{{- /* 一件作品目錄裡的照片,照檔名排序,每張是 dict:thumb、large(圖片資源)與 alt。
+       手機照片的方向寫在 EXIF 裡,Hugo 不會自己轉,所以先過 AutoOrient。
+       用法:{{ range partial "photos.html" . }} */ -}}
+{{- $page := . -}}
+{{- $out := slice -}}
+{{- range $i, $r := sort (.Resources.ByType "image") "Name" -}}
+  {{- $alt := default (printf "%s，第 %d 張照片" $page.Title (add $i 1)) (index (default dict $page.Params.alt) (lower $r.Name)) -}}
+  {{- $img := $r | images.Filter images.AutoOrient -}}
+  {{- $out = $out | append (dict "img" $img "alt" $alt) -}}
+{{- end -}}
+{{- return $out -}}

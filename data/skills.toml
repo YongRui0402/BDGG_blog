@@ -1,0 +1,102 @@
+# Skill 頁(layouts/skills/list.html)與首頁那一塊的資料。
+#
+# 只能列公開 repo 裡有的 skill:名稱會接在 base 後面變成連結,make check 會用「沒有登入」的身分
+# 逐一打開,打不開(404)就不讓你發布。私有的 skill 連名字都不要寫進來 —— 這個 repo 是公開的。
+# 順序就是畫面上的順序。
+
+base = "https://github.com/AI-x-BDD/BDGG-Dev-Skills/tree/main/.claude/skills/"
+install = """
+git clone https://github.com/AI-x-BDD/BDGG-Dev-Skills
+cp -r BDGG-Dev-Skills/.claude/skills/<Skill 名稱> \\
+      <你的專案>/.claude/skills/"""
+
+# ---- 上半部的鍵帽:照順序接力 ----
+[flow]
+title = "從一句話，到做完的功能"
+desc = "十支 Skill 接力：前一支的產出，就是下一支的輸入。羊年賀卡就是走這條流程做出來的。按一個鍵看它負責什麼。"
+
+[[flow.skills]]
+name = "specify"
+desc = "把一段功能描述寫成功能規格，切出使用者故事。"
+
+[[flow.skills]]
+name = "clarify-over-specs"
+desc = "逐個面向找出規格裡的缺口，問清楚再寫回去。"
+
+[[flow.skills]]
+name = "spec-by-example"
+desc = "用幾條完整的使用旅程，把驗收標準寫成 Gherkin。"
+
+[[flow.skills]]
+name = "technical-research"
+desc = "列出技術上的未知數，逐項實測或查證後做決定。"
+
+[[flow.skills]]
+name = "system-analysis"
+desc = "盤點前端、後端、資料庫各自的介面，排出分析順序。"
+
+[[flow.skills]]
+name = "dsl-refine"
+desc = "把總驗收展開成各端點自己的 Feature File。"
+
+[[flow.skills]]
+name = "gherkin-and-dsl"
+desc = "評審規格：不靠腦補，能不能寫成測試？"
+
+[[flow.skills]]
+name = "tasks"
+desc = "拆成一個個實作任務，排好先後與依賴。"
+
+[[flow.skills]]
+name = "analyze"
+desc = "動手前交叉檢查所有文件，抓出矛盾和遺漏。"
+
+[[flow.skills]]
+name = "implement"
+desc = "照任務一段段實作，每段都先紅燈、再綠燈、再重構。"
+
+# ---- 用 Skill 做 Skill:由左到右轉交 ----
+
+[[make]]
+step = "入口"
+name = "skill-engineering"
+desc = "先找根因、提藍圖，確認後才動手，最後交給不帶脈絡的 subagent 實跑驗收。"
+skills = ["skill-engineering"]
+
+[[make]]
+step = "決定哪一步要長出什麼"
+name = "skill-derive-*"
+desc = "把某一步展開成規則、樣板或腳本。"
+skills = ["skill-derive-rule", "skill-derive-template", "skill-derive-script"]
+
+[[make]]
+step = "把關每個部位怎麼寫"
+name = "skill-form-*"
+desc = "流程、規則、樣板、腳本各有一支把關。"
+skills = ["skill-form-sop", "skill-form-rule", "skill-form-template", "skill-form-script"]
+
+# ---- 單獨就能用 ----
+
+[[solo]]
+name = "skill-diagnose"
+desc = "Skill 的產出不符預期、原因又不確定時，用假說排查與對照實驗找出根因。"
+
+[[solo]]
+name = "double-diamond-principle"
+desc = "動手之前先探查問題、確立問題簡報、比較候選方案，驗證後才交付。"
+
+[[solo]]
+name = "trunk-based-development"
+desc = "把變更切小，本機建置通過後整合回 trunk，並確認 trunk 維持綠燈。"
+
+[[solo]]
+name = "git-conventional-commit"
+desc = "把混在一起的變更拆成一筆一筆的 commit，依 Conventional Commits 寫訊息。"
+
+[[solo]]
+name = "plan-with-class-diagram"
+desc = "寫程式之前先用 Mermaid 類別圖提案，確認後按圖實作。"
+
+[[solo]]
+name = "tdd"
+desc = "先確認要測的接縫，再一次一個切片走紅燈到綠燈。"

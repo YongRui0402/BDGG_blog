@@ -5,6 +5,24 @@
 > 背景、範圍、驗收條件的來龍去脈在 [`requirements.md`](requirements.md);這裡只放「這一項要做什麼」。
 > 建立日期:2026-10-05。
 
+## 2026-12-28 改版
+
+定位改成個人綜合站,下面 2026-10-05 的紀錄裡和這幾點不同的地方,以這一段為準:
+
+- 六個分區換成四個:`prints`、`tools`、`posts`、`skills`。文章只放 `posts`,主題用標籤分;另外三個放作品。
+  搬動過的文章用 `aliases` 留住舊網址。
+- 首頁是六欄的拼貼,每個分區一種底色(`partials/tile.html`)。
+- 3D 列印、工具、Skill 各有自己的版型(`layouts/prints/`、`layouts/tools/`、`layouts/skills/`)。前兩個一件作品一個目錄,
+  Skill 的名單在 `data/skills.toml`。作品用 `cascade` 設成不產生自己的頁面,`site.RegularPages` 拿不到它們,
+  所以不進搜尋、RSS 與 sitemap;要列作品時用該分區的 `.RegularPages`。
+- 作品的網址欄位叫 `open`:`url` 是 Hugo 的保留欄位,寫 https 網址會讓建置失敗。
+- 「文章」頁、標籤頁與文章內頁照 Medium 的讀法:列表是標題、說明、日期配右側小封面;內頁是大標題、副標、作者列、大封面、單欄大字。沒有廣告與追蹤碼。
+- 「文章」頁上方的切換列是標籤頁的連結,不用腳本。
+- 每篇都有封面:`assets/covers/`,front matter 的 `cover`;沒寫用 `default.jpg`,寫錯會讓建置失敗。
+- 「最新」頁併進「文章」頁(留轉址),排序按鈕與 `sort.js` 一起拿掉。
+- 舊稿的〈Vim 快捷指令與常用設定〉與〈Windows 多視窗管理〉搬進來了。
+- 成品檢查放行同網域的別的專案站,要逐一列在 `check_public.py` 的 `OTHER_SITES`。
+
 ## 怎麼用
 
 每次開發前,在新對話裡依序啟用三支 skill:

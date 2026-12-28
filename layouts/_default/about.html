@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- /* 關於頁：和首頁同一套拼貼。文字都在 content/about.md，內文是最下面「這個站」那一段。 */}}
+<div class="grid about">
+  <section class="tile hero span-4">
+    {{ partial "avatar.html" . }}
+    <h1>{{ .Params.hello }}</h1>
+    <p>{{ .Params.intro }}</p>
+  </section>
+  <section class="tile contact span-2">
+    <div class="tile-body">
+      <h2 class="tile-title">聯絡</h2>
+      <dl>
+        {{- with .Params.email }}<dt>Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
+        {{- with site.Params.github }}<dt>GitHub</dt><dd><a href="https://github.com/{{ . }}">{{ . }}</a></dd>{{ end }}
+      </dl>
+    </div>
+  </section>
+  <h2 class="about-h">工作技能</h2>
+  {{- range .Params.skills }}
+  <section class="tile t-{{ .color }} span-3">
+    <div class="tile-body">
+      <h3 class="tile-title">{{ .name }}</h3>
+      <ul class="can">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+      {{- if .link }}
+      {{- $url := .link }}
+      {{- if strings.HasPrefix $url "/" }}
+      {{- with site.GetPage $url }}{{ $url = .RelPermalink }}{{ else }}{{ errorf "content/about.md：找不到頁面 %s" $url }}{{ end }}
+      {{- end }}
+      <p class="proof"><a href="{{ $url }}">{{ .link_text }} →</a></p>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  <section class="this-site">
+    <h2 class="about-h">這個站</h2>
+    {{ .Content }}
+  </section>
+</div>
+{{ end }}

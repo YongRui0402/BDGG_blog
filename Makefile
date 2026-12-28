@@ -11,10 +11,14 @@ HUGO_SUMS    := hugo_$(HUGO_VERSION)_checksums.txt
 HUGO_RELEASE := https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)
 HUGO         := .hugo-bin/hugo-$(HUGO_VERSION)
 
-.PHONY: help new preview build check clean
+.PHONY: help new new-print new-tool photos avatar check-photos preview build check clean
 
 help:
-	@echo "make new POST=<分區>/<檔名>  依範本開一篇新文章,例如 make new POST=learning/my-post"
+	@echo "make new POST=posts/<檔名>  依範本開一篇新文章"
+	@echo "make new-print NAME=<名稱>  開一件 3D 列印作品,照片放進它印出來的目錄"
+	@echo "make new-tool NAME=<名稱>   開一個工具"
+	@echo "make avatar   重新抓 GitHub 的頭像"
+	@echo "make photos   整理照片:轉正、縮小、拿掉拍攝地點(需要 Pillow)"
 	@echo "make preview  本機預覽(含草稿),存檔即重新整理"
 	@echo "make build    建置到 public/"
 	@echo "make check    建置 + 成品檢查;push 之前跑這個,CI 跑的也是這個"
@@ -31,8 +35,22 @@ $(HUGO):
 
 # 依 archetypes/default.md 開一篇新文章。檔名會成為網址的最後一段,用英文小寫與連字號。
 new: $(HUGO)
-	@test -n "$(POST)" || { echo "用法:make new POST=<分區>/<檔名>,例如 make new POST=learning/my-post"; exit 1; }
+	@test -n "$(POST)" || { echo "用法:make new POST=<分區>/<檔名>,例如 make new POST=posts/my-post"; exit 1; }
+	@case "$(POST)" in prints/*|tools/*) echo "作品請用 make new-print NAME=… 或 make new-tool NAME=…"; exit 1;; esac
 	$(HUGO) new content $(POST).md
+
+# 作品是一件一個目錄(archetypes/prints/、archetypes/tools/),照片放在同一個目錄裡。
+new-print new-tool: $(HUGO)
+	@echo "$(NAME)" | grep -qxE '[a-z0-9]+(-[a-z0-9]+)*' || { echo "用法:make $@ NAME=my-thing(英文小寫、數字與連字號)"; exit 1; }
+	$(HUGO) new content $(patsubst new-%,%s,$@)/$(NAME)
+
+photos:
+	python3 scripts/photos.py
+
+# 帳號取自 hugo.toml 的 github。先抓到暫存檔,失敗時不會弄壞原本那一張
+avatar:
+	curl -fsSL "https://github.com/$$(sed -n 's/^ *github = "\(.*\)"/\1/p' hugo.toml).png?size=460" -o assets/avatar.tmp
+	mv assets/avatar.tmp assets/avatar.jpg
 
 # --renderToMemory:預覽不寫進 public/,免得帶草稿的頁面留在成品目錄裡
 preview: $(HUGO)
@@ -45,10 +63,14 @@ build: $(HUGO)
 	rm -rf public
 	$(HUGO) --gc --minify --panicOnWarning
 
-# 先確認檢查器自己會擋,再拿它檢查成品
-check: build
+# 先確認檢查器自己會擋,再拿它檢查成品。照片的檢查不必等建置,所以放最前面
+check: check-photos build
 	python3 scripts/test_check_public.py
 	python3 scripts/check_public.py public
+	python3 scripts/check_links.py public
+
+check-photos:
+	python3 scripts/photos.py --check
 
 clean:
 	rm -rf public resources .hugo_build.lock

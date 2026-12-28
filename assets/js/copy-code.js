@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var blocks = document.querySelectorAll('.content pre');
+  var blocks = document.querySelectorAll('.content pre, .cmd pre');
   if (!blocks.length || !navigator.clipboard) return;
 
   blocks.forEach(function (pre) {
