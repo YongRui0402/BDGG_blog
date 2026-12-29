@@ -1,0 +1,13 @@
+{{- /* 文首的開頭卡片：讀者在第一個畫面就能決定要不要讀。內容是 front matter 的 card。
+       順序由下面的清單決定，不看作者寫的順序（Hugo 讀進來的 map 不保留順序）。
+       欄位名稱不在清單裡時讓建置失敗，不然那一欄會默默不見。 */ -}}
+{{- $keys := slice "問題" "收錄範圍" "結論" "適合誰" "需要準備" "先備文章" -}}
+{{- with .Params.card -}}
+{{- range $k, $_ := . }}{{ if not (in $keys $k) }}{{ errorf "%s：card 沒有「%s」這個欄位，可以用的是 %s" $.File.Path $k (delimit $keys "、") }}{{ end }}{{ end }}
+<dl class="card">
+  {{- $card := . }}
+  {{- range $key := $keys }}{{ with index $card $key }}
+  <div><dt>{{ $key }}</dt><dd>{{ $.RenderString . }}</dd></div>
+  {{- end }}{{ end }}
+</dl>
+{{- end -}}

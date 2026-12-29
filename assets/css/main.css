@@ -657,6 +657,14 @@ h1 .sect-icon { width: .82em; height: .82em; color: var(--fg-muted); }
 .post .tags { margin-top: 3rem; font-size: .9rem; }
 .post .tags a { background: var(--bg-soft); padding: .35rem .9rem; border-radius: 999px; }
 
+/* 開頭卡片 */
+.card { margin: 1.8rem 0 2.2rem; padding: .4rem 1.5rem; border-radius: 12px; background: var(--bg-soft); font-size: 1.05rem; line-height: 1.7; }
+.card div { display: grid; grid-template-columns: 5em 1fr; gap: .2rem 1rem; padding: .8rem 0; }
+.card div + div { border-top: 1px solid var(--line); }
+.card dt { font-weight: 700; color: var(--accent); }
+.card dd { margin: 0; }
+@media (max-width: 30rem) { .card { padding-inline: 1.1rem; font-size: 1rem; } .card div { grid-template-columns: 4.2em 1fr; gap: .2rem .6rem; padding: .6rem 0; } }
+
 /* 封面比內文寬，往兩側各超出一些；窄螢幕就和內文同寬 */
 .cover { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0 0 2.6rem; }
 @media (min-width: 68rem) { .cover { width: calc(100% + 17rem); max-width: none; margin-inline: -8.5rem; } }

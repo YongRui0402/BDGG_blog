@@ -29,7 +29,11 @@
     </div>
     {{- end }}
 
-    {{- if .Section }}
+    {{- partial "card.html" . }}
+
+    {{- /* 只放文章自己的封面。沒寫 cover 時的預設圖和內容無關，放在這裡只會把正文往下推；
+           列表與社群預覽仍然用得到它 */}}
+    {{- if and .Section .Params.cover }}
     {{- $cover := (partial "cover.html" .).Fill "1600x900 webp q84 Center" }}
     <img class="cover" src="{{ $cover.RelPermalink }}" width="1600" height="900" alt="">
     {{- end }}
