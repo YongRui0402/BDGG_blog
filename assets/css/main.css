@@ -480,7 +480,7 @@ h1 .sect-icon { width: .82em; height: .82em; color: var(--fg-muted); }
   margin: 1.25rem 0;
 }
 
-/* 文首的 TL;DR 與文末的一句話帶走。兩者都由 front matter 的正典欄位驅動 */
+/* 文首的 TL;DR 與文末的小結。兩者都由 front matter 的正典欄位驅動 */
 .tldr, .takeaway {
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
@@ -616,8 +616,26 @@ h1 .sect-icon { width: .82em; height: .82em; color: var(--fg-muted); }
 .post .content { font-size: 1.18rem; line-height: 1.9; }
 .post .content p, .post .content ul, .post .content ol { margin: 1.5rem 0; }
 .post .content li { margin: .5rem 0; }
-.post .content h2 { font-size: 1.6rem; line-height: 1.35; margin: 3.2rem 0 .8rem; padding: 0; border: 0; }
-.post .content h3 { font-size: 1.28rem; line-height: 1.4; margin: 2.4rem 0 .6rem; }
+/* 大段落:上面留很多空、下面一條線;小段落只留空。兩級的差距要一眼看得出來 */
+.post .content h2 { font-size: 1.8rem; line-height: 1.35; margin: 7rem 0 1.8rem; padding: 0 0 .6rem; border: 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+.post .content h3 { font-size: 1.35rem; line-height: 1.4; margin: 3.6rem 0 1rem; scroll-margin-top: 1.5rem; }
+.post .content h2 + h3 { margin-top: 2rem; }
+/* 大段落之間:前面有插圖就讓插圖當分隔,沒有的話放三個小方塊(像鍵帽)。
+   scroll-margin 是負的,從目錄跳過來時停在標題而不是方塊 */
+.post .content h2:not(:first-child)::before {
+  content: ""; display: block; width: 3.5rem; height: .7rem; margin: 0 auto 5rem;
+  background: repeating-linear-gradient(90deg, var(--line) 0 .7rem, transparent .7rem 1.4rem);
+}
+.post .content h2:not(:first-child) { scroll-margin-top: -4.2rem; }
+.post .content p:has(> img:only-child):has(+ h2) { margin: 7rem 0 0; }
+.post .content p:has(> img:only-child) + h2 { margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
+.post .content p:has(> img:only-child) + h2::before { display: none; }
+.post .content p > img:only-child { display: block; width: 100%; }
+.post .content > :first-child { margin-top: 0; }
+/* h2 自己有線了,舊文章在它前面放的 --- 不必再畫一條 */
+.post .content hr:has(+ h2) { display: none; }
+.post .content table { margin-block: 2rem; }
+.post .content blockquote { margin-block: 2rem; }
 .post .content h4 { font-size: 1.12rem; color: var(--fg); }
 .post .content blockquote { border-left-color: var(--fg); color: var(--fg); padding-left: 1.3rem; }
 .post .content pre { border: 0; padding: 1.3rem 1.5rem; font-size: .92rem; line-height: 1.65; }
@@ -749,3 +767,33 @@ mark {
 @media (hover: none) {
   .copy-btn { opacity: .7; }
 }
+
+/* 文章左側的導引欄:平常是一排短線(長的是 h2、短的是 h3),滑鼠移上去或用鍵盤走到時展開成標題。
+   放不下(窄螢幕)或沒有滑鼠時不出現,用文首收合的目錄。
+   收合與展開的列高必須一樣:展開時列高一變,滑鼠指著的那一項就會跑到隔壁。 */
+.rail { display: none; }
+@media (min-width: 36rem) and (hover: hover) {
+  .post:has(.rail) .toc { display: none; }
+  .rail {
+    display: block; position: fixed; z-index: 5; left: .75rem; top: 50%; transform: translateY(-50%);
+    max-width: 20rem; max-height: calc(100vh - 2rem); overflow: hidden auto; scrollbar-width: none;
+    padding: .6rem .5rem; border: 1px solid transparent; border-radius: 10px;
+  }
+  .rail ul { list-style: none; margin: 0; padding: 0; }
+  .rail a { display: flex; align-items: center; height: 1.3rem; font-size: 0; color: var(--fg-muted); text-decoration: none; white-space: nowrap; }
+  .rail a::before { content: ""; flex: none; width: 1.1rem; height: 3px; border-radius: 2px; background: var(--fg-muted); opacity: .45; }
+  .rail ul ul a::before { width: .65rem; }
+  .rail a[aria-current]::before { background: var(--accent); opacity: 1; }
+
+  .rail:hover, .rail:focus-within { background: var(--bg); border-color: var(--line); box-shadow: 0 8px 30px rgb(0 0 0 / .14); padding-inline: .9rem; }
+  .rail:hover a, .rail:focus-within a { font-size: .86rem; }
+  .rail:hover a::before, .rail:focus-within a::before { display: none; }
+  .rail:hover ul ul a, .rail:focus-within ul ul a { padding-left: 1rem; }
+  .rail a:hover, .rail a[aria-current] { color: var(--accent); }
+  .rail a[aria-current] { font-weight: 700; }
+}
+/* 視窗開半個螢幕寬時兩側沒有空位,內文往右讓一點,短線才不會壓到字 */
+@media (min-width: 36rem) and (max-width: 53rem) and (hover: hover) {
+  .post:has(.rail) { padding-left: 2.25rem; }
+}
+@media print { .rail { display: none; } }

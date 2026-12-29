@@ -66,6 +66,8 @@
     <summary>目錄</summary>
     {{ .TableOfContents }}
   </details>
+  {{- /* 寬螢幕左側的導引欄，和上面是同一份目錄；id 拿掉才不會重複。樣式在 main.css 的 .rail */}}
+  <div class="rail">{{ replace (string .TableOfContents) `<nav id="TableOfContents">` `<nav aria-label="文章導引">` | safeHTML }}</div>
   {{- end }}
 
   <div class="content">
@@ -74,7 +76,7 @@
 
   {{- with .Params.takeaway }}
   <aside class="takeaway">
-    <p class="takeaway-t">一句話帶走</p>
+    <p class="takeaway-t">小結</p>
     <p>{{ . | markdownify }}</p>
   </aside>
   {{- end }}
@@ -97,3 +99,4 @@
   {{- end }}
 </article>
 {{ end }}
+{{ define "scripts" }}{{ if and .Params.toc .Fragments.Headings }}{{ partial "script.html" "js/rail.js" }}{{ end }}{{ end }}
