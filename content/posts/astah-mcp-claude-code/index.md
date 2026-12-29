@@ -177,4 +177,8 @@ claude mcp add --transport http \
 
 授權也要注意：外掛作者提醒，Astah 允許你用自己的授權透過 AI 操作，但不能讓沒有授權的人這樣使用。
 
+## 下一步
+
+圖畫得出來之後，可以再讓它照固定的配色和排版來畫：[讓 AI 畫的 UML 有固定讀法](/posts/astah-mcp-layout-skill/)。
+
 這篇由我和 Claude Code 一起討論、測試，再由它整理成文。
