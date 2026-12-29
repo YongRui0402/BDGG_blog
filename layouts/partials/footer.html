@@ -1,17 +1,49 @@
 <footer class="site-foot">
   <div class="wrap wide">
-    <p>
-      {{ site.Title }} ·
-      <a href="https://github.com/{{ site.Params.github }}" rel="me noopener">GitHub</a>
-      {{- with site.GetPage "/tags" }} ·
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{- end }}
-      {{- with site.Home.OutputFormats.Get "rss" }} ·
-      <a href="{{ .RelPermalink }}">RSS</a>
-      {{- end }}
-    </p>
-    <p class="muted">
-      內容以實測為準，環境不同結果可能不同。引用請註明出處。
-    </p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        {{- /* 和預設封面一樣的四顆鍵帽；讀給螢幕閱讀器的是站名，不是一個一個字母 */}}
+        <a class="foot-keys" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首頁">
+          {{- range split site.Title "" }}<span aria-hidden="true">{{ . }}</span>{{ end -}}
+        </a>
+        <p>{{ site.Params.tagline }}</p>
+      </div>
+
+      <nav aria-label="頁尾選單">
+        <p class="foot-t">逛逛</p>
+        <ul>
+          {{- /* 只放分區；首頁在鍵帽上，搜尋與關於在別欄或頁首 */}}
+          {{- range partial "menu.html" . }}{{ if and .Page .Page.IsSection }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{- end }}{{ end }}
+          {{- with site.GetPage "/tags" }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+
+      <div>
+        <p class="foot-t">聯絡與訂閱</p>
+        <ul>
+          {{- /* email 只寫在關於頁的 front matter，這裡跟著它 */}}
+          {{- with site.GetPage "/about" }}
+          {{- with .Params.email }}
+          <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+          {{- end }}
+          <li><a href="{{ .RelPermalink }}">關於我</a></li>
+          {{- end }}
+          <li><a href="https://github.com/{{ site.Params.github }}" rel="me noopener">GitHub</a></li>
+          {{- with site.Home.OutputFormats.Get "rss" }}
+          <li><a href="{{ .RelPermalink }}">RSS</a></li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+
+    {{- /* 授權要和 LICENSE-content.md 一致，改的時候兩邊一起改 */}}
+    <div class="foot-legal">
+      <p>© 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Params.author }}</p>
+      <p>文章與圖片以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">CC BY 4.0</a> 授權，轉載請標示作者、附上原文連結，並說明有沒有修改。<br>內容以實測為準，環境不同結果可能不同。</p>
+    </div>
   </div>
 </footer>

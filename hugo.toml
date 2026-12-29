@@ -83,6 +83,11 @@ enableRobotsTXT = true
 # 空的分區不會顯示(layouts/partials/menu.html)。
 # 「搜尋」與「關於」是 content/ 根目錄的單頁,不是分區,一律顯示 ——
 # 所以它們指向的頁面不能是草稿(選單會留下一個空的連結,make check 會擋)。
+# 首頁的 title 是站名,所以只有這一項要自己寫名稱。
+[[menus.main]]
+  name = "首頁"
+  pageRef = "/"
+  weight = 5
 [[menus.main]]
   pageRef = "/prints"
   weight = 10
