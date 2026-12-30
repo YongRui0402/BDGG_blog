@@ -1,6 +1,0 @@
-{{- /* 一件作品,轉成首頁拼貼的一塊。點下去到分區頁裡它的位置。
-       用法:{{ partial "work-tile.html" (dict "page" . "span" 3) }} */ -}}
-{{- $p := .page }}
-{{- $first := index (partial "photos.html" $p) 0 | default dict }}
-{{- partial "tile.html" (dict "group" $p.Section "span" .span "kind" $p.CurrentSection.Title "title" $p.Title
-    "url" (printf "%s#%s" $p.CurrentSection.RelPermalink $p.File.ContentBaseName) "desc" $p.Description "img" $first.img "alt" $first.alt) }}

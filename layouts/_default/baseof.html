@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale }}">
 {{ partial "head.html" . }}
-<body>
+<body{{ if .IsHome }} class="home"{{ end }}>
   <a class="skip" href="#main">跳到主要內容</a>
+  {{- /* 筆記本放在切割墊上:桌面是 body,紙是 .book,頁尾在紙的外面 */}}
+  <div class="book">
   {{ partial "header.html" . }}
   {{- /* 內文與單頁用窄欄好讀；首頁、作品分區、文章列表用寬欄 */}}
-  {{- /* 工具與 Skill 頁有滿版的色塊，寬度由裡面的 .inner 管 */}}
-  {{- $full := and .IsSection (in (slice "tools" "skills") .Section) }}
   {{- $wide := or .IsHome .IsSection (eq .Kind "term") (eq .Layout "about") }}
-  <main id="main" class="wrap{{ if $full }} full{{ else if $wide }} wide{{ end }}">
+  <main id="main" class="wrap{{ if $wide }} wide{{ end }}">
     {{ block "main" . }}{{ end }}
   </main>
+  </div>
   {{ partial "footer.html" . }}
 
   {{- /* 程式碼複製按鈕：只在頁面真的有程式碼區塊時才載入 */}}

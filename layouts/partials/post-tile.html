@@ -1,4 +1,0 @@
-{{- /* 一篇文章，轉成首頁拼貼的一塊。用法：{{ partial "post-tile.html" (dict "page" . "span" 2) }} */ -}}
-{{- $p := .page }}
-{{- partial "tile.html" (dict "group" "posts" "span" .span "big" .big "wide" true "kind" (partial "sect-name.html" $p | string)
-    "title" $p.Title "url" $p.RelPermalink "desc" (partial "description.html" $p) "img" (partial "cover.html" $p) "alt" "") }}

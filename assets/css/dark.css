@@ -1,0 +1,18 @@
+/* 深色:「關燈後的桌面」。墊子和紙壓暗,便利貼留著原本的色相。
+   只換 main.css 的顏色變數,由 partials/head.html 直接寫進頁面,用 media 決定要不要生效。 */
+:root {
+  color-scheme: dark;
+  --mat: #0d2f25;  --mat-1: rgb(190 240 218 / .07);  --mat-2: rgb(190 240 218 / .16);  --on-mat: #d9e6df;
+  --bg: #2a2621;  --bg-soft: #36312a;  --fg: #ebe4d4;  --fg-muted: #b3aa99;  --line: #51493d;
+  --dot: #453f36;  --dot-quiet: #302c26;  --margin: #7d4a46;
+  --edge: 3px 3px 0 #221f1a, 4px 4px 0 #403a31, 7px 7px 0 #26221d, 8px 8px 0 #3b352d, 14px 24px 44px rgb(0 0 0 / .6);
+  --accent: #7fcfae;  --accent-soft: #24392f;
+  --pen: #f29a90;  --hl: #75601a;
+  --y: #665721;  --p: #683d48;  --b: #2f4f63;  --g: #44572a;  --o: #6b4c27;
+  --hl-prints: #7a4450;  --hl-tools: #345d76;  --hl-skills: #4f6630;
+  --photo: #3d372f;  --tape: rgb(170 150 90 / .8);  --tape-p: rgb(165 100 113 / .82);  --tape-b: rgb(90 135 158 / .85);
+  --shade: rgb(0 0 0 / .12);  --shine: rgb(255 255 255 / .05);  --drop: rgb(0 0 0 / .55);  --dim: brightness(.86);
+  --cmd-bg: #171411;
+  --warn-bg: #45391d;  --warn-line: #8a713a;
+  --code-bg: #1f1c18;
+}

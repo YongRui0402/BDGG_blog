@@ -1,4 +1,4 @@
-{{- /* 文章列表中的一篇：標題、說明、日期在左，封面在右。
+{{- /* 文章列表中的一篇：標題、說明、日期、標籤。
        搜尋結果由 assets/js/search.js 產生，用同一組 class，改這裡時兩邊要一起看。
        標籤放在 <a> 外面：巢狀的 <a> 是不合法的 HTML，瀏覽器會把它拆掉。 */ -}}
 <li>
@@ -15,8 +15,6 @@
         {{- if .Draft }} <em class="draft-tag">草稿</em>{{ end }}
       </span>
     </span>
-    {{- $cover := (partial "cover.html" .).Fill "480x270 webp q82 Center" }}
-    <img class="entry-cover" src="{{ $cover.RelPermalink }}" width="480" height="270" alt="" loading="lazy">
   </a>
   {{- /* 連結的寫法和文章頁相同，理由見 single.html */}}
   {{- with .GetTerms "tags" }}

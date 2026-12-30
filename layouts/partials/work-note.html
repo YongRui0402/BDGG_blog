@@ -1,0 +1,13 @@
+{{- /* 首頁上的一件作品。有照片的是貼上去的照片,沒有的是一張便利貼。點下去到分區頁裡它的位置。
+       用法:{{ partial "work-note.html" . }} */ -}}
+{{- $first := index (partial "photos.html" .) 0 | default dict -}}
+<li class="pin">
+  <a class="note{{ if $first.img }} photo tape{{ else }} n-{{ .Section }}{{ end }}" href="{{ .CurrentSection.RelPermalink }}#{{ .File.ContentBaseName }}">
+    {{- with $first.img }}
+    {{- $i := .Fill "960x640 webp q82 Center" }}
+    <img src="{{ $i.RelPermalink }}" width="960" height="640" alt="{{ $first.alt }}" loading="lazy">
+    {{- end }}
+    <h3>{{ .Title }}</h3>
+    {{- with .Description }}<p>{{ . }}</p>{{ end }}
+  </a>
+</li>

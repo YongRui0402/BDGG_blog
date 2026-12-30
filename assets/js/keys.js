@@ -1,4 +1,4 @@
-/* Skill 頁的鍵帽:按哪一顆,底下就顯示哪一支的說明。 */
+/* Skill 頁的便利貼:按哪一張,底下就顯示哪一支的說明。 */
 (function () {
   'use strict';
   var keys = document.querySelectorAll('.keys button');

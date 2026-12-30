@@ -1,30 +1,23 @@
 <footer class="site-foot">
-  <div class="wrap wide">
-    {{- /* 和首頁的標語方塊同一塊綠色切割墊。選單在頁首，這裡不重複，只放「怎麼找到我」 */}}
-    {{- $about := site.GetPage "/about" }}
-    <div class="foot-mat">
-      <div>
-        <p class="foot-say"><span>有想法或問題，</span><span>歡迎寫信給我</span></p>
-        {{- /* email 只寫在關於頁的 front matter，這裡跟著它 */}}
-        {{- with $about }}{{ with .Params.email }}
-        <a class="foot-key main" href="mailto:{{ . }}">{{ . }}</a>
-        {{- end }}{{ end }}
-      </div>
-      <ul>
-        {{- with $about }}
-        <li><a class="foot-key" href="{{ .RelPermalink }}">關於我</a></li>
-        {{- end }}
-        <li><a class="foot-key" href="https://github.com/{{ site.Params.github }}" rel="me noopener">GitHub</a></li>
-        {{- with site.Home.OutputFormats.Get "rss" }}
-        <li><a class="foot-key" href="{{ .RelPermalink }}">RSS</a></li>
-        {{- end }}
-      </ul>
-    </div>
+  {{- /* 筆記本外面露出來的切割墊,聯絡方式是貼在墊子上的便利貼。選單在頁首,這裡不重複 */}}
+  {{- $about := site.GetPage "/about" }}
+  <p class="foot-say">有想法或問題，歡迎寫信給我</p>
+  <ul>
+    {{- /* email 只寫在關於頁的 front matter，這裡跟著它 */}}
+    {{- with $about }}{{ with .Params.email }}
+    <li><a class="note" href="mailto:{{ . }}">{{ . }}</a></li>
+    {{- end }}
+    <li><a class="note n-prints" href="{{ .RelPermalink }}">關於我</a></li>
+    {{- end }}
+    <li><a class="note n-tools" href="https://github.com/{{ site.Params.github }}" rel="me noopener">GitHub</a></li>
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <li><a class="note n-skills" href="{{ .RelPermalink }}">RSS</a></li>
+    {{- end }}
+  </ul>
 
-    {{- /* 授權要和 LICENSE-content.md 一致，改的時候兩邊一起改。完整條件在連結裡 */}}
-    <div class="foot-legal">
-      <p>© 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Params.author }} · 文章與圖片採 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">CC BY 4.0</a>，轉載請註明作者與原文連結</p>
-      <p>內容以實測為準，環境不同結果可能不同</p>
-    </div>
+  {{- /* 授權要和 LICENSE-content.md 一致，改的時候兩邊一起改。完整條件在連結裡 */}}
+  <div class="foot-legal">
+    <p>© 2026{{ if gt now.Year 2026 }}–{{ now.Year }}{{ end }} {{ site.Params.author }} · 文章與圖片採 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hant" rel="license noopener">CC BY 4.0</a>，轉載請註明作者與原文連結</p>
+    <p>內容以實測為準，環境不同結果可能不同</p>
   </div>
 </footer>

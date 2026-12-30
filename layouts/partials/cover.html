@@ -1,6 +1,6 @@
 {{- /* 一篇文章的封面圖。front matter 的 cover 是 assets/covers/ 底下的檔名；沒寫就用 default.jpg，
        所以每一篇都一定有封面。寫了卻找不到檔案時讓建置失敗，不默默換成預設圖。
-       用法：{{ $img := (partial "cover.html" .).Fill "800x450 webp q82 Center" }}
+       用法：{{ $img := (partial "cover.html" .).Fill "1200x630 jpg q85 Center" }}
        一律加 Center：Hugo 預設的智慧裁切會切掉封面的邊 */ -}}
 {{- $name := default "default.jpg" .Params.cover -}}
 {{- $img := resources.Get (printf "covers/%s" $name) -}}

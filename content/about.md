@@ -12,7 +12,7 @@ intro: 這個站放我做的 3D 列印、工具與 skill，還有技術、學習
 email: yangyongrui0402@gmail.com
 
 # 工作技能，一項一塊。link 是「看得到成果的地方」（選填）：站內寫 /tools 這樣的路徑，站外寫完整網址。
-# color 借用分區的顏色：prints 綠、tools 藍紫、posts 灰（淺色是橘）、skills 藍（淺色是黃）
+# color 借用分區的顏色：prints 粉紅、tools 藍、posts 黃、skills 綠
 skills:
   - name: 系統與維運
     items: [Linux, Docker, 反向代理, DNS, 備份]

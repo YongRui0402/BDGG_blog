@@ -1,20 +1,20 @@
 {{ define "main" }}
-{{- /* 工具:每件是 content/tools/<名稱>/index.md。有 open 的是打開就能用的,放進大視窗;
-       其餘是要自己架的,畫出流程並附安裝指令。底色四種輪流用,不用自己指定。 */}}
+{{- /* 工具:每件是 content/tools/<名稱>/index.md。有 open 的是打開就能用的,附一張貼上去的畫面;
+       其餘是要自己架的,畫出流程並附安裝指令。 */}}
 {{- $open := slice }}{{ $host := slice }}
 {{- range .RegularPages }}
 {{- if .Params.open }}{{ $open = $open | append . }}{{ else }}{{ $host = $host | append . }}{{ end }}
 {{- end }}
-<header class="list-head inner">
+<header class="list-head">
   <h1>{{ .Title }}</h1>
   {{- with .Content }}<div class="intro">{{ . }}</div>{{ end }}
   {{ partial "jump.html" ($open | append $host) }}
 </header>
-{{- range $i, $_ := $open }}
+{{- range $open }}
 {{- $photos := partial "photos.html" . }}
 {{- $shown := default (strings.TrimSuffix "/" (replaceRE "^https?://" "" .Params.open)) .Params.open_text }}
-<section class="app band-{{ mod $i 4 }}" id="{{ .File.ContentBaseName }}">
-  <div class="inner app-cols{{ if not $photos }} no-photo{{ end }}">
+<section class="app" id="{{ .File.ContentBaseName }}">
+  <div class="app-cols{{ if not $photos }} no-photo{{ end }}">
     <div class="app-info">
       <h2>{{ .Title }}{{ if .Draft }} <strong class="draft-tag">草稿</strong>{{ end }}</h2>
       {{- with .Description }}<p>{{ . }}</p>{{ end }}
@@ -26,7 +26,7 @@
     </div>
     {{- with $photos }}
     {{- $p := index . 0 }}{{ $l := $p.img.Fill "1360x850 webp q84 Top" }}
-    <div class="window">
+    <div class="window photo tape">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ $shown }}</span></div>
       <img src="{{ $l.RelPermalink }}" width="1360" height="850" alt="{{ $p.alt }}" loading="lazy">
     </div>
@@ -35,7 +35,7 @@
 </section>
 {{- end }}
 {{- with $host }}
-<section class="inner hosts">
+<section class="hosts">
   <h2>架在自己的機器上</h2>
   {{- range . }}
   <article class="host{{ if not .Params.install }} no-cmd{{ end }}" id="{{ .File.ContentBaseName }}">

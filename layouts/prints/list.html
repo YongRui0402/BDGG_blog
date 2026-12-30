@@ -13,7 +13,7 @@
     {{- with $photos }}
     <div class="gallery">
       {{- $one := index . 0 }}{{ $l := $one.img.Fit "1400x1400 webp q82" }}
-      <figure><img src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $one.alt }}" loading="lazy"></figure>
+      <figure class="photo tape"><img src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $one.alt }}" loading="lazy"></figure>
       {{- if gt (len .) 1 }}
       {{- /* 縮圖是連到大圖的連結,沒有腳本也能看;有腳本時改成在原地換圖 */}}
       <ul>

@@ -1,25 +1,24 @@
 {{ define "main" }}
-{{- /* 關於頁：和首頁同一套拼貼。文字都在 content/about.md，內文是最下面「這個站」那一段。 */}}
-<div class="grid about">
-  <section class="tile hero span-4">
-    {{ partial "avatar.html" . }}
-    <h1>{{ .Params.hello }}</h1>
-    <p>{{ .Params.intro }}</p>
+{{- /* 關於頁：自我介紹、聯絡方式與技能都是便利貼。文字都在 content/about.md，內文是最下面「這個站」那一段。 */}}
+<div class="about">
+  <section class="about-me">
+    <div class="photo tape">{{ partial "avatar.html" . }}</div>
+    <div>
+      <h1>{{ .Params.hello }}</h1>
+      <p>{{ .Params.intro }}</p>
+    </div>
   </section>
-  <section class="tile contact span-2">
-    <div class="tile-body">
-      <h2 class="tile-title">聯絡</h2>
+  <section class="note contact">
+      <h2>聯絡</h2>
       <dl>
         {{- with .Params.email }}<dt>Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
         {{- with site.Params.github }}<dt>GitHub</dt><dd><a href="https://github.com/{{ . }}">{{ . }}</a></dd>{{ end }}
       </dl>
-    </div>
   </section>
   <h2 class="about-h">工作技能</h2>
   {{- range .Params.skills }}
-  <section class="tile t-{{ .color }} span-3">
-    <div class="tile-body">
-      <h3 class="tile-title">{{ .name }}</h3>
+  <section class="note n-{{ .color }}">
+      <h3>{{ .name }}</h3>
       <ul class="can">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
       {{- if .link }}
       {{- $url := .link }}
@@ -28,7 +27,6 @@
       {{- end }}
       <p class="proof"><a href="{{ $url }}">{{ .link_text }} →</a></p>
       {{- end }}
-    </div>
   </section>
   {{- end }}
   <section class="this-site">

@@ -10,10 +10,10 @@ git clone https://github.com/AI-x-BDD/BDGG-Dev-Skills
 cp -r BDGG-Dev-Skills/.claude/skills/<Skill 名稱> \\
       <你的專案>/.claude/skills/"""
 
-# ---- 上半部的鍵帽:照順序接力 ----
+# ---- 上半部的便利貼:照順序接力 ----
 [flow]
 title = "從一句話，到做完的功能"
-desc = "十支 Skill 接力：前一支的產出，就是下一支的輸入。羊年賀卡就是走這條流程做出來的。按一個鍵看它負責什麼。"
+desc = "十支 Skill 接力：前一支的產出，就是下一支的輸入。羊年賀卡就是走這條流程做出來的。按一張便利貼看它負責什麼。"
 
 [[flow.skills]]
 name = "specify"

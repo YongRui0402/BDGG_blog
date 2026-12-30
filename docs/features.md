@@ -263,6 +263,7 @@ DNS 在 Cloudflare,CNAME 指到 GitHub Pages;`羊.tw` 會 301 到這裡。
 - **深色模式下程式碼的標點看不見**。原 `syntax.css` 的淺色那份沒有包在媒體查詢裡,
   而 github-dark 那份沒有定義標點(`.p`)與 `.na`、`.nb`、`.bp` 的顏色,所以深色模式下這幾種
   留著淺色版的深色字。改成兩份各自包進 `prefers-color-scheme`。重新產生樣式時要記得兩份都包。
+  (2026-12-30 起拆成 `syntax-light.css`、`syntax-dark.css` 兩個檔,同時只有一份生效,由 `partials/head.html` 的 `media` 與檯燈開關控制;重新產生時各自覆蓋即可。)
 - **複製鈕會多複製空行**。原腳本用 `innerText`;上色後每一行是 `display:flex` 的區塊,
   `innerText` 會在行與行之間多補一個換行(實測:兩行的程式碼貼出來中間多一個空行)。
   改用 `textContent`,並拿掉結尾的換行(貼進終端機時不會直接執行)。

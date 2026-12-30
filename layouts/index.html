@@ -1,41 +1,56 @@
 {{ define "main" }}
-{{- /* 首頁是六欄的拼貼，自動挑內容：
-         標語＋最新一篇 → 3D 列印前 2 個 → 有圖的工具前 2 個＋第 2 篇 → 沒圖的工具前 2 個 → Skill 4 格＋第 3 篇
+{{- /* 首頁是一頁手帳:標語 → 最新 3 篇文章 → 3D 列印前 2 個 → 工具前 4 個(有圖的先)→ Skill 清單。
        作品新的在前；想固定放首頁的，在它的 front matter 寫 weight: 1。 */}}
-{{- $prints := (site.GetPage "/prints").RegularPages }}
-{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-{{- $name := dict }}
-{{- range site.Sections }}{{ $name = merge $name (dict .Section .Title) }}{{ end }}
+{{- $prints := site.GetPage "/prints" }}{{ $tools := site.GetPage "/tools" }}{{ $posts := site.GetPage "/posts" }}{{ $skills := site.GetPage "/skills" }}
 {{- $pics := slice }}{{ $texts := slice }}
-{{- range (site.GetPage "/tools").RegularPages }}
+{{- range $tools.RegularPages }}
 {{- if .Resources.ByType "image" }}{{ $pics = $pics | append . }}{{ else }}{{ $texts = $texts | append . }}{{ end }}
 {{- end }}
-<ul class="grid">
-  <li class="tile hero span-2">
-    {{- /* 標語在逗號後面斷行：每一段放不下時整段換行，不從詞中間斷 */}}
-    <h1>{{ range split (replace site.Params.tagline "，" "，|") "|" }}<span>{{ . }}</span>{{ end }}</h1>
-    {{ .Content }}
-  </li>
-  {{- range first 1 $posts }}{{ partial "post-tile.html" (dict "page" . "span" 4 "big" true) }}{{ end }}
-  {{- range first 2 $prints }}{{ partial "work-tile.html" (dict "page" . "span" 3) }}{{ end }}
-  {{- range first 2 $pics }}{{ partial "work-tile.html" (dict "page" . "span" 2) }}{{ end }}
-  {{- range first 1 (after 1 $posts) }}{{ partial "post-tile.html" (dict "page" . "span" 2) }}{{ end }}
-  {{- range first 2 $texts }}{{ partial "work-tile.html" (dict "page" . "span" 3) }}{{ end }}
-  <li class="tile t-skills span-4">
-    <div class="tile-body">
-      <p class="tile-kind">{{ $name.skills }}</p>
-      <ul class="tile-list">
-        {{- with hugo.Data.skills }}
-        {{- $base := .base }}
-        {{- /* 整條流程、做 Skill 的入口，再加兩支單獨就能用的 */}}
-        <li><h3><a href="{{ (site.GetPage "/skills").RelPermalink }}">{{ .flow.title }}</a></h3><p>{{ len .flow.skills }} 支 Skill 接力，前一支的產出就是下一支的輸入。</p></li>
-        {{- range (first 1 .make) | append (first 2 .solo) }}
-        <li><h3><a href="{{ $base }}{{ .name }}">{{ .name }}</a></h3><p>{{ .desc }}</p></li>
-        {{- end }}
-        {{- end }}
-      </ul>
-    </div>
-  </li>
-  {{- range first 1 (after 2 $posts) }}{{ partial "post-tile.html" (dict "page" . "span" 2) }}{{ end }}
-</ul>
+<section class="hero">
+  {{- /* 標語在逗號後面斷行,最後一段畫螢光筆 */}}
+  {{- $say := split (replace site.Params.tagline "，" "，|") "|" }}
+  <h1>{{ range $i, $s := $say }}<span{{ if eq $i (sub (len $say) 1) }} class="mark"{{ end }}>{{ $s }}</span>{{ end }}</h1>
+  <div class="pin"><div class="note tape">{{ .Content }}</div></div>
+</section>
+
+<section class="h-posts">
+  <h2><a href="{{ $posts.RelPermalink }}">{{ $posts.Title }}</a></h2>
+  <ul>
+    {{- range first 3 $posts.RegularPages.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time>
+      <h3>{{ .Title }}</h3>
+      <p>{{ partial "description.html" . }}</p>
+    </a></li>
+    {{- end }}
+  </ul>
+</section>
+
+{{- with first 2 $prints.RegularPages }}
+<section class="h-prints">
+  <h2><a href="{{ $prints.RelPermalink }}">{{ $prints.Title }}</a></h2>
+  <ul>{{ range . }}{{ partial "work-note.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+
+{{- with first 4 ((first 2 $pics) | append (first 2 $texts)) }}
+<section class="h-tools">
+  <h2><a href="{{ $tools.RelPermalink }}">{{ $tools.Title }}</a></h2>
+  <ul>{{ range . }}{{ partial "work-note.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+
+{{- with hugo.Data.skills }}
+{{- $base := .base }}
+<section class="h-skills">
+  <h2><a href="{{ $skills.RelPermalink }}">{{ $skills.Title }}</a></h2>
+  <div class="pin"><div class="note n-skills"><ul>
+    {{- /* 整條流程、做 Skill 的入口，再加兩支單獨就能用的 */}}
+    <li><h3><a href="{{ $skills.RelPermalink }}">{{ .flow.title }}</a></h3><p>{{ len .flow.skills }} 支 Skill 接力，前一支的產出就是下一支的輸入。</p></li>
+    {{- range (first 1 .make) | append (first 2 .solo) }}
+    <li><h3><a href="{{ $base }}{{ .name }}">{{ .name }}</a></h3><p>{{ .desc }}</p></li>
+    {{- end }}
+  </ul></div></div>
+</section>
+{{- end }}
 {{ end }}

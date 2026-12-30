@@ -3,6 +3,14 @@
     <a class="brand" href="{{ site.Home.RelPermalink }}">
       <span class="brand-name">{{ site.Title }}</span>
     </a>
+    <div class="head-nav">
+    {{- /* 深淺色開關。沒有腳本時按了沒用,所以先藏著,由 assets/js/theme.js 打開 */}}
+    <button class="lamp" type="button" role="switch" aria-checked="true" aria-label="檯燈" hidden>
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path class="arm" d="M8 35.5h15M15.5 35.5 9 22l8-11"/>
+        <g class="head"><path class="glow" d="M19.5 17.5 32 11l7 19H16z"/><path class="shade" d="M15 9.5c2-5 8-7.500 12.500-4.500 2.500 1.600 4 3.800 4.800 6.300L18.500 18.500c-2.400-2.300-4.300-5.500-3.500-9z"/></g>
+      </svg>
+    </button>
     {{- /* 還沒有文章的分類不掛上來，見 partials/menu.html */}}
     {{- with partial "menu.html" . }}
     <nav class="nav" aria-label="主選單">
@@ -13,5 +21,6 @@
       {{- end }}
     </nav>
     {{- end }}
+    </div>
   </div>
 </header>

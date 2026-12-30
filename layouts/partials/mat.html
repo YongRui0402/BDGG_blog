@@ -21,7 +21,7 @@
 {{- $rows = $rows | append (dict "parts" $row "h" $h "w" $x) -}}
 {{- $total := 0.0 }}{{ range $rows }}{{ $total = add $total .h $label $gap }}{{ end -}}
 {{- $id := .File.ContentBaseName -}}
-<div class="mat">
+<div class="mat photo tape">
   <svg viewBox="0 0 {{ printf "%.1f" $w }} {{ printf "%.1f" $total }}" role="img" aria-label="{{ .Title }}的零件外框，照實際比例">
     <defs>
       <pattern id="s-{{ $id }}" width="10" height="10" patternUnits="userSpaceOnUse"><path class="g1" d="M10 0H0V10"/></pattern>

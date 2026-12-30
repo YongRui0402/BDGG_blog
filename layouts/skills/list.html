@@ -2,7 +2,6 @@
 {{- /* Skill 頁。文字與名單在 data/skills.toml,MCP 的在 data/mcp.toml,這裡只有版面。 */}}
 {{- $d := hugo.Data.skills }}
 <header class="keys-head">
-  <div class="inner">
     <h1>{{ $d.flow.title }}</h1>
     <p>{{ $d.flow.desc }}</p>
     <div class="keys">
@@ -16,9 +15,8 @@
       <li{{ if eq $i 0 }} class="on"{{ end }}><p>{{ .desc }}</p><a href="{{ $d.base }}{{ .name }}">看 {{ .name }}</a></li>
       {{- end }}
     </ol>
-  </div>
 </header>
-<section class="inner sk">
+<section class="sk">
   <h2>用 Skill 做 Skill</h2>
   <p class="muted">要新增或修改一支 Skill，從第一格進來，後面的由它轉交。</p>
   <ol class="steps">
@@ -28,7 +26,7 @@
     {{- end }}
   </ol>
 </section>
-<section class="inner sk">
+<section class="sk">
   <h2>單獨就能用</h2>
   <ul class="solo">
     {{- range $d.solo }}
@@ -41,7 +39,7 @@
   </div>
 </section>
 {{- with hugo.Data.mcp.servers }}
-<section class="inner sk" id="mcp">
+<section class="sk" id="mcp">
   <h2>搭配使用的 MCP</h2>
   <p class="muted">MCP 讓 AI 能操作其他軟體，Skill 告訴它該怎麼做。這裡列的是我在用的，不一定是我寫的。</p>
   <ul class="solo">
