@@ -1,3 +1,3 @@
 ---
-title: Skill
+title: Skill × MCP
 ---

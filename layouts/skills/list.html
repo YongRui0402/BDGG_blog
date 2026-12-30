@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- /* Skill 頁。文字與名單都在 data/skills.toml,這裡只有版面。 */}}
+{{- /* Skill 頁。文字與名單在 data/skills.toml,MCP 的在 data/mcp.toml,這裡只有版面。 */}}
 {{- $d := hugo.Data.skills }}
 <header class="keys-head">
   <div class="inner">
@@ -40,5 +40,26 @@
     {{ partial "command.html" $d.install }}
   </div>
 </section>
+{{- with hugo.Data.mcp.servers }}
+<section class="inner sk" id="mcp">
+  <h2>搭配使用的 MCP</h2>
+  <p class="muted">MCP 讓 AI 能操作其他軟體，Skill 告訴它該怎麼做。這裡列的是我在用的，不一定是我寫的。</p>
+  <ul class="solo">
+    {{- range . }}
+    <li class="mcp"><a href="{{ .url }}"><b>{{ .name }}</b><span>{{ .desc }}</span></a>
+      {{- with .posts }}
+      <ul>
+        {{- range . }}
+        {{- $slug := . }}
+        {{- with site.GetPage (printf "/posts/%s" .) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- else }}{{ errorf "data/mcp.toml:找不到文章 posts/%s" $slug }}{{ end }}
+        {{- end }}
+      </ul>
+      {{- end }}</li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
 {{ end }}
 {{ define "scripts" }}{{ partial "script.html" "js/copy-code.js" }}{{ partial "script.html" "js/keys.js" }}{{ end }}

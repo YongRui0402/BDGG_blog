@@ -54,7 +54,7 @@ push 之後通常半分鐘左右,文章會出現在 `https://blog.羊.tw/posts/m
 
 幾件要知道的事:
 
-- **分區有四個**:`prints` 3D 列印、`tools` 工具、`posts` 文章、`skills` Skill。
+- **分區有四個**:`prints` 3D 列印、`tools` 工具、`posts` 文章、`skills` Skill × MCP。
   文章一律放 `posts`,技術、學習、生活這些主題用標籤分;另外三個分區放的是作品。
 - **作品**的加法見下面「怎麼加一件作品」。
 - **首頁的自我介紹**是 `content/_index.md`,標語是 `hugo.toml` 的 `tagline`。
@@ -109,6 +109,8 @@ make preview                      # 填 index.md,邊填邊看
 Skill 的名單在 [`data/skills.toml`](data/skills.toml)。**只能列公開的 skill**:`make check` 會用沒有登入的身分打開每個連結,
 打不開就不讓你發布。私有 skill 的名字也不要寫進任何檔案,這個 repo 是公開的。
 
+同一頁下半部的 MCP 名單在 [`data/mcp.toml`](data/mcp.toml),要加一個就多寫一段 `[[servers]]`。
+
 ## 這個 repo 裡有什麼
 
 | 路徑 | 內容 |
@@ -117,6 +119,7 @@ Skill 的名單在 [`data/skills.toml`](data/skills.toml)。**只能列公開的
 | `layouts/` | 版型。`_default/` 是各種頁面,`partials/` 是共用的片段,`index.json` 產生搜尋索引,`rss.xml` 產生 feed |
 | `assets/` | 兩份樣式(`main.css`、程式碼上色的 `syntax.css`)與兩支腳本,建置時壓縮並加上指紋 |
 | `data/skills.toml` | Skill 頁的名單與說明 |
+| `data/mcp.toml` | Skill 頁下半部的 MCP 名單 |
 | `static/` | 原樣複製的檔案:favicon 與預設的社群分享圖 |
 | `archetypes/` | `make new`、`make new-print`、`make new-tool` 用的範本 |
 | `hugo.toml` | 站台設定:網址、選單、分區的網址規則、輸出格式 |

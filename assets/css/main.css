@@ -118,7 +118,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a:hover, .nav a.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 .nav a.active { font-weight: 700; }
 /* 手機上六個項目要排得進一行 */
-@media (max-width: 30rem) { .nav { gap: .3rem .75rem; font-size: .84rem; } }
+@media (max-width: 30rem) { .nav { gap: .3rem .5rem; font-size: .84rem; } }
 
 .list-head { margin-top: 1.5rem; }
 .list-head h1, .keys-head h1 { text-wrap: balance; }
@@ -332,16 +332,22 @@ a:hover { text-decoration-thickness: 2px; }
 .steps a { padding: .1rem .7rem; border-radius: 8px; background: var(--bg); color: var(--fg); font-size: .9rem; text-decoration: none; }
 .steps a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .solo { list-style: none; margin: 1.25rem 0 0; padding: 0; border-top: 2px solid var(--fg); }
-.solo a { display: grid; grid-template-columns: 18rem 1fr; gap: .2rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.solo > li > a { display: grid; grid-template-columns: 18rem 1fr; gap: .2rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
 .solo b { font-size: 1.1rem; overflow-wrap: anywhere; }
 .solo a:hover b { text-decoration: underline; text-underline-offset: .2em; }
 .solo span { color: var(--fg-muted); }
+/* MCP 比 Skill 多了站內文章的連結，分隔線移到最外層的 li */
+.solo > .mcp { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.solo > .mcp > a { padding-bottom: 0; border: 0; }
+.mcp ul { list-style: none; margin: .5rem 0 0 20rem; padding: 0; font-size: .95rem; }
+.mcp ul a { color: var(--skills-k); }
 .take { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 1.5rem 2rem; align-items: center; margin-top: 4rem; }
 .take p { margin: .3rem 0 0; color: var(--fg-muted); }
 
 @media (max-width: 52rem) {
-  .work-cols, .work:nth-of-type(even) .work-cols, .app-cols, .host, .steps, .solo a, .take { grid-template-columns: minmax(0, 1fr); }
+  .work-cols, .work:nth-of-type(even) .work-cols, .app-cols, .host, .steps, .solo > li > a, .take { grid-template-columns: minmax(0, 1fr); }
   .work:nth-of-type(even) .gallery { order: 0; }
+  .mcp ul { margin-left: 0; }
   .work-cols { gap: 1.5rem; }
   .work + .work { margin-top: 4rem; }
   /* 切割墊縮到手機寬會看不清楚字,改成自己橫向捲 */

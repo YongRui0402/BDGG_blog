@@ -1,0 +1,14 @@
+# Skill 頁(layouts/skills/list.html)下半部「搭配使用的 MCP」的資料。要加一個,就在最後多寫一段 [[servers]]。
+#
+# name   名稱
+# url    公開的網址。GitHub 連結打不開(404)時,make check 不讓你發布
+# desc   它能做什麼、需要什麼
+# posts  選填:站內介紹它的文章,寫 content/posts/ 底下的目錄名,標題會自動帶入;寫錯時建置會失敗
+#
+# 這個 repo 是公開的:內網的網址、私有的 MCP 名稱都不要寫進來。
+
+[[servers]]
+name = "astah-pro-mcp"
+url = "https://github.com/takaakit/astah-pro-mcp"
+desc = "社群開發的 Astah 外掛，讓 AI 直接在 Astah Professional 裡讀圖、畫圖和改圖。"
+posts = ["astah-mcp-claude-code", "astah-mcp-layout-skill", "astah-safe-edit-skill"]
