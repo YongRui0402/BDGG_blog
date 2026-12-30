@@ -103,4 +103,4 @@
   {{- end }}
 </article>
 {{ end }}
-{{ define "scripts" }}{{ if and .Params.toc .Fragments.Headings }}{{ partial "script.html" "js/rail.js" }}{{ end }}{{ end }}
+{{ define "scripts" }}{{ if and .Params.toc .Fragments.Headings }}{{ partial "script.html" "js/rail.js" }}{{ end }}{{ if findRE "<img" .Content 1 }}{{ partial "script.html" "js/zoom.js" }}{{ end }}{{ end }}
