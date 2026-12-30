@@ -795,32 +795,48 @@ mark {
   .copy-btn { opacity: .7; }
 }
 
-/* 文章左側的導引欄:平常是一排短線(長的是 h2、短的是 h3),滑鼠移上去或用鍵盤走到時展開成標題。
+/* 文章右側的導引欄:平常是一排短線(長的是 h2、短的是 h3),滑鼠移上去或用鍵盤走到時往左展開成標題。
    放不下(窄螢幕)或沒有滑鼠時不出現,用文首收合的目錄。
-   收合與展開的列高必須一樣:展開時列高一變,滑鼠指著的那一項就會跑到隔壁。 */
+   標題一直都在,只是用 clip-path 遮住,所以列的位置不會動,滑鼠指著的那一項不會跑到隔壁;
+   遮住的部分點不到,不會擋住內文。 */
 .rail { display: none; }
 @media (min-width: 36rem) and (hover: hover) {
   .post:has(.rail) .toc { display: none; }
   .rail {
-    display: block; position: fixed; z-index: 5; left: .75rem; top: 50%; transform: translateY(-50%);
-    max-width: 20rem; max-height: calc(100vh - 2rem); overflow: hidden auto; scrollbar-width: none;
-    padding: .6rem .5rem; border: 1px solid transparent; border-radius: 10px;
+    display: block; position: fixed; z-index: 5; right: 0; top: 50%; transform: translateY(-50%);
+    width: max-content; max-width: 20rem; max-height: calc(100vh - 2rem); overflow: hidden auto; scrollbar-width: none;
+    padding: .6rem 1.1rem; border-radius: 12px 0 0 12px; border: 1px solid transparent; border-right: 0; /* 貼齊邊緣,滑鼠甩到最右邊也碰得到 */
+    clip-path: inset(0 0 0 calc(100% - 2.5rem) round 12px);
+    transition: clip-path .28s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s, box-shadow .2s;
   }
   .rail ul { list-style: none; margin: 0; padding: 0; }
-  .rail a { display: flex; align-items: center; height: 1.3rem; font-size: 0; color: var(--fg-muted); text-decoration: none; white-space: nowrap; }
-  .rail a::before { content: ""; flex: none; width: 1.1rem; height: 3px; border-radius: 2px; background: var(--fg-muted); opacity: .45; }
-  .rail ul ul a::before { width: .65rem; }
-  .rail a[aria-current]::before { background: var(--accent); opacity: 1; }
+  .rail a {
+    display: block; position: relative; height: 1.3rem; line-height: 1.3rem; font-size: .86rem;
+    color: transparent; text-decoration: none; text-indent: 1.2rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: color .18s, text-indent .28s cubic-bezier(.2, .8, .2, 1);
+  }
+  .rail ul ul a { padding-left: 1rem; }
+  .rail a::after {
+    content: ""; position: absolute; right: 0; top: calc(50% - 1.5px); width: .85rem; height: 3px; border-radius: 2px;
+    background: var(--fg-muted); opacity: .45; transition: width .25s, background-color .25s, opacity .2s;
+  }
+  .rail ul ul a::after { width: .5rem; }
+  .rail a[aria-current]::after { width: 1.2rem; background: var(--accent); opacity: 1; }
 
-  .rail:hover, .rail:focus-within { background: var(--bg); border-color: var(--line); box-shadow: 0 8px 30px rgb(0 0 0 / .14); padding-inline: .9rem; }
-  .rail:hover a, .rail:focus-within a { font-size: .86rem; }
-  .rail:hover a::before, .rail:focus-within a::before { display: none; }
-  .rail:hover ul ul a, .rail:focus-within ul ul a { padding-left: 1rem; }
-  .rail a:hover, .rail a[aria-current] { color: var(--accent); }
+  .rail:hover, .rail:focus-within {
+    clip-path: inset(-3rem round 12px);
+    background-color: var(--bg); border-color: var(--line); box-shadow: 0 8px 30px rgb(0 0 0 / .14);
+  }
+  .rail:hover a, .rail:focus-within a { color: var(--fg-muted); text-indent: 0; }
+  .rail:hover a::after, .rail:focus-within a::after { width: 0; opacity: 0; }
+  .rail a:hover, .rail a:focus-visible, .rail:hover a[aria-current], .rail:focus-within a[aria-current] { color: var(--accent); }
   .rail a[aria-current] { font-weight: 700; }
 }
-/* 視窗開半個螢幕寬時兩側沒有空位,內文往右讓一點,短線才不會壓到字 */
+/* 視窗開半個螢幕寬時兩側沒有空位,內文往左讓一點,短線才不會壓到字 */
 @media (min-width: 36rem) and (max-width: 53rem) and (hover: hover) {
-  .post:has(.rail) { padding-left: 2.25rem; }
+  .post:has(.rail) { padding-right: 2.25rem; }
 }
+@media (prefers-reduced-motion: no-preference) { html:has(.rail) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .rail, .rail a, .rail a::after { transition: none; } }
 @media print { .rail { display: none; } }
