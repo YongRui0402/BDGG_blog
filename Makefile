@@ -11,7 +11,7 @@ HUGO_SUMS    := hugo_$(HUGO_VERSION)_checksums.txt
 HUGO_RELEASE := https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)
 HUGO         := .hugo-bin/hugo-$(HUGO_VERSION)
 
-.PHONY: help new new-print new-tool photos avatar check-photos preview build check clean
+.PHONY: help new new-print new-tool photos avatar fonts check-photos check-fonts preview build check clean
 
 help:
 	@echo "make new POST=posts/<檔名>  依範本開一篇新文章"
@@ -19,6 +19,7 @@ help:
 	@echo "make new-tool NAME=<名稱>   開一個工具"
 	@echo "make avatar   重新抓 GitHub 的頭像"
 	@echo "make photos   整理照片:轉正、縮小、拿掉拍攝地點(需要 Pillow)"
+	@echo "make fonts    把新用到的字收進手寫字型(需要 uv)"
 	@echo "make preview  本機預覽(含草稿),存檔即重新整理"
 	@echo "make build    建置到 public/"
 	@echo "make check    建置 + 成品檢查;push 之前跑這個,CI 跑的也是這個"
@@ -52,6 +53,10 @@ avatar:
 	curl -fsSL "https://github.com/$$(sed -n 's/^ *github = "\(.*\)"/\1/p' hugo.toml).png?size=460" -o assets/avatar.tmp
 	mv assets/avatar.tmp assets/avatar.jpg
 
+# 手寫字型只收用到的字,標題或說明出現新的字時要重新產生
+fonts:
+	python3 scripts/fonts.py
+
 # --renderToMemory:預覽不寫進 public/,免得帶草稿的頁面留在成品目錄裡
 preview: $(HUGO)
 	$(HUGO) server --buildDrafts --renderToMemory
@@ -64,13 +69,16 @@ build: $(HUGO)
 	$(HUGO) --gc --minify --panicOnWarning
 
 # 先確認檢查器自己會擋,再拿它檢查成品。照片的檢查不必等建置,所以放最前面
-check: check-photos build
+check: check-photos check-fonts build
 	python3 scripts/test_check_public.py
 	python3 scripts/check_public.py public
 	python3 scripts/check_links.py public
 
 check-photos:
 	python3 scripts/photos.py --check
+
+check-fonts:
+	python3 scripts/fonts.py --check
 
 clean:
 	rm -rf public resources .hugo_build.lock

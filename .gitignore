@@ -9,5 +9,8 @@ resources/
 # make 依 .hugo-version 下載的 Hugo
 .hugo-bin/
 
+# make fonts 下載的完整字型
+.fonts-bin/
+
 # 跑檢查腳本時 Python 留下的快取
 __pycache__/
